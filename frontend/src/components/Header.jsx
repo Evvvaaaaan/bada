@@ -1,26 +1,27 @@
-import { Waves, ArrowUpRight } from "lucide-react";
+import { Menu, Waves } from "lucide-react";
 
 function Header() {
     return (
-        <header className="header">
-            <a href="#home" className="brand">
-                <Waves size={30} strokeWidth={1.5} />
-                <div>
+        <header className="floating-header">
+            <div className="brand">
+                <div className="brand-icon">
+                    <Waves size={24} />
+                </div>
+                <div className="brand-text">
                     <strong>바라던 바다.</strong>
                     <span>POHANG OCEAN</span>
                 </div>
-            </a>
+            </div>
 
-            <nav className="navigation">
+            <nav className="floating-nav">
                 <a href="#beaches">해변 탐색</a>
-
-                <button disabled>기록 검색</button>
-
-                <button className="admin-button" disabled>
-                    관리자
-                    <ArrowUpRight size={16} />
-                </button>
+                <a href="#beaches">기록 검색</a>
+                <button className="admin-button">관리자 ↗</button>
             </nav>
+
+            <button className="mobile-menu-button" aria-label="menu">
+                <Menu size={22} />
+            </button>
         </header>
     );
 }
