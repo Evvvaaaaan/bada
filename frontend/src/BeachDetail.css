@@ -37,3 +37,5 @@
   .od-current { padding: 20px; }
   .od-nav { font-size: 13px; }
 }
+
+.od-tabs button { background: none; border: 0; color: #547080; padding: 12px 0; font: inherit; font-size: 14px; }
