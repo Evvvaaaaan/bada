@@ -1,0 +1,14 @@
+.op-panel { margin: 28px 0; padding: 28px; background: #fff; border: 1px solid #dfe9ee; border-radius: 16px; color: #102d41; }
+.op-heading { display: flex; justify-content: space-between; align-items: start; gap: 18px; margin-bottom: 20px; }
+.op-heading h2 { margin: 0 0 8px; font-size: 25px; letter-spacing: -.04em; }
+.op-toggle, .op-metric-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.op-toggle button, .op-metric-tabs button { display: inline-flex; align-items: center; gap: 6px; padding: 9px 15px; border: 1px solid #d8e5ec; border-radius: 8px; color: #365b6f; background: #f5f8fa; font-size: 13px; }
+.op-toggle button[aria-pressed=true], .op-metric-tabs button[aria-pressed=true] { background: #0d4160; color: white; border-color: #0d4160; }
+.op-chart-scroll, .op-table-scroll { overflow-x: auto; }
+.op-chart { display: block; width: 100%; min-width: 440px; max-height: 310px; margin: 20px 0 8px; }
+.op-chart text { fill: #557386; font-size: 11px; font-variant-numeric: tabular-nums; }
+.op-table { width: 100%; border-collapse: collapse; white-space: nowrap; font-size: 14px; font-variant-numeric: tabular-nums; }
+.op-table th, .op-table td { text-align: left; padding: 14px 16px; border-bottom: 1px solid #e3ebef; }
+.op-table th { background: #edf4f8; color: #365b6f; font-weight: 650; }
+.op-empty { text-align: center; padding: 28px 12px; color: #547080; }
+@media (max-width: 760px) { .op-panel { padding: 18px; } .op-heading { flex-direction: column; } .op-heading h2 { font-size: 22px; } }
