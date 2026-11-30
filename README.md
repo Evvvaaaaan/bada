@@ -57,8 +57,8 @@ npm run dev
 
 | 구분 | URL |
 |---|---|
-| Frontend (Vercel) | 배포 후 추가 |
-| Backend (Render) | 배포 후 추가 |
+| Frontend (Vercel) | https://bada-phi.vercel.app |
+| Backend (Render) | 14주차 배포 예정 |
 | Swagger UI | 배포 후 추가 (`/swagger-ui/index.html`) |
 
 ## 팀원과 담당 기능
