@@ -1,5 +1,6 @@
 package com.hgu.bada.beach;
 
+import com.hgu.bada.favorite.FavoriteRepository;
 import com.hgu.bada.beach.dto.BeachDetailResponse;
 import com.hgu.bada.beach.dto.BeachRequest;
 import com.hgu.bada.beach.dto.BeachSummaryResponse;
@@ -19,6 +20,7 @@ public class BeachService {
 
     private final BeachRepository beachRepository;
     private final SeaObservationRepository observationRepository;
+    private final FavoriteRepository favoriteRepository;
 
     // 목록: 조건에 따라 다른 Query Method를 사용
     public List<BeachSummaryResponse> findAll(Region region, String keyword) {
@@ -69,6 +71,8 @@ public class BeachService {
     @Transactional
     public void delete(Long id) {
         Beach beach = getBeach(id);
+
+        favoriteRepository.deleteByBeachId(id);
         observationRepository.deleteByBeachId(id); // FK 때문에 관측 기록을 먼저 삭제
         beachRepository.delete(beach);
     }
