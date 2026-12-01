@@ -1,8 +1,11 @@
-package com.hgu.bada.beach;
+package com.hgu.bada.controller;
 
-import com.hgu.bada.beach.dto.BeachDetailResponse;
-import com.hgu.bada.beach.dto.BeachRequest;
-import com.hgu.bada.beach.dto.BeachSummaryResponse;
+import com.hgu.bada.dto.BeachDetailResponse;
+import com.hgu.bada.dto.BeachRequest;
+import com.hgu.bada.dto.BeachSummaryResponse;
+import com.hgu.bada.entity.Beach;
+import com.hgu.bada.entity.Region;
+import com.hgu.bada.service.BeachService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;

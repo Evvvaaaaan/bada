@@ -1,6 +1,6 @@
-package com.hgu.bada.beach.dto;
+package com.hgu.bada.dto;
 
-import com.hgu.bada.beach.Region;
+import com.hgu.bada.entity.Region;
 import jakarta.validation.constraints.*;
 import java.math.BigDecimal;
 

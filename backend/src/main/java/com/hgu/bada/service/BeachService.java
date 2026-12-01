@@ -1,12 +1,15 @@
-package com.hgu.bada.beach;
+package com.hgu.bada.service;
 
-import com.hgu.bada.favorite.FavoriteRepository;
-import com.hgu.bada.beach.dto.BeachDetailResponse;
-import com.hgu.bada.beach.dto.BeachRequest;
-import com.hgu.bada.beach.dto.BeachSummaryResponse;
 import com.hgu.bada.common.ApiException;
-import com.hgu.bada.observation.SeaObservationRepository;
-import com.hgu.bada.observation.dto.ObservationResponse;
+import com.hgu.bada.dto.BeachDetailResponse;
+import com.hgu.bada.dto.BeachRequest;
+import com.hgu.bada.dto.BeachSummaryResponse;
+import com.hgu.bada.dto.ObservationResponse;
+import com.hgu.bada.entity.Beach;
+import com.hgu.bada.entity.Region;
+import com.hgu.bada.repository.BeachRepository;
+import com.hgu.bada.repository.FavoriteRepository;
+import com.hgu.bada.repository.SeaObservationRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

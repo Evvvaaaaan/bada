@@ -1,5 +1,6 @@
-package com.hgu.bada.favorite;
+package com.hgu.bada.repository;
 
+import com.hgu.bada.entity.Favorite;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;

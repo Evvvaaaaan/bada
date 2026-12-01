@@ -1,5 +1,7 @@
-package com.hgu.bada.observation;
+package com.hgu.bada.repository;
 
+import com.hgu.bada.entity.SeaObservation;
+import com.hgu.bada.entity.Source;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;

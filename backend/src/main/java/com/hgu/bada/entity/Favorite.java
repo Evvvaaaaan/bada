@@ -1,6 +1,5 @@
-package com.hgu.bada.favorite;
+package com.hgu.bada.entity;
 
-import com.hgu.bada.beach.Beach;
 import jakarta.persistence.*;
 import lombok.Getter;
 

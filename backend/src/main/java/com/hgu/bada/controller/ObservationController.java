@@ -1,8 +1,9 @@
-package com.hgu.bada.observation;
+package com.hgu.bada.controller;
 
 import com.hgu.bada.common.PageResponse;
-import com.hgu.bada.observation.dto.ObservationRequest;
-import com.hgu.bada.observation.dto.ObservationResponse;
+import com.hgu.bada.dto.ObservationRequest;
+import com.hgu.bada.dto.ObservationResponse;
+import com.hgu.bada.service.ObservationService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;

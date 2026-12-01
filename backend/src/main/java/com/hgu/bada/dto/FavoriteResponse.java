@@ -1,8 +1,8 @@
-package com.hgu.bada.favorite.dto;
+package com.hgu.bada.dto;
 
-import com.hgu.bada.beach.Region;
-import com.hgu.bada.favorite.Favorite;
 
+import com.hgu.bada.entity.Favorite;
+import com.hgu.bada.entity.Region;
 import java.time.LocalDateTime;
 
 public record FavoriteResponse(

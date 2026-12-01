@@ -1,7 +1,9 @@
-package com.hgu.bada.favorite;
+package com.hgu.bada.controller;
 
-import com.hgu.bada.favorite.dto.FavoriteRequest;
-import com.hgu.bada.favorite.dto.FavoriteResponse;
+import com.hgu.bada.dto.FavoriteRequest;
+import com.hgu.bada.dto.FavoriteResponse;
+import com.hgu.bada.entity.Favorite;
+import com.hgu.bada.service.FavoriteService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;

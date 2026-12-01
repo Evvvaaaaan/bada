@@ -1,8 +1,7 @@
-package com.hgu.bada.beach.dto;
+package com.hgu.bada.dto;
 
-import com.hgu.bada.beach.Beach;
-import com.hgu.bada.beach.Region;
-import com.hgu.bada.observation.dto.ObservationResponse;
+import com.hgu.bada.entity.Beach;
+import com.hgu.bada.entity.Region;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
