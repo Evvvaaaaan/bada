@@ -22,12 +22,9 @@ public class FavoriteService {
     private final FavoriteRepository favoriteRepository;
     private final BeachRepository beachRepository;
 
-    // 로그인 구현 전 사용하는 테스트용 사용자 ID
-    private static final Long TEST_USER_ID = 1L;
-
     // 즐겨찾기 등록
     @Transactional
-    public FavoriteResponse create(FavoriteRequest request) {
+    public FavoriteResponse create(Long memberId, FavoriteRequest request) {
 
         Beach beach = beachRepository.findById(request.beachId())
                 .orElseThrow(() -> ApiException.notFound(
@@ -36,7 +33,7 @@ public class FavoriteService {
                 ));
 
         if (favoriteRepository.existsByUserIdAndBeachId(
-                TEST_USER_ID, beach.getId())) {
+                memberId, beach.getId())) {
 
             throw ApiException.conflict(
                     "DUPLICATE_FAVORITE",
@@ -44,7 +41,7 @@ public class FavoriteService {
             );
         }
 
-        Favorite favorite = new Favorite(TEST_USER_ID, beach);
+        Favorite favorite = new Favorite(memberId, beach);
 
         Favorite saved = favoriteRepository.save(favorite);
 
@@ -52,10 +49,10 @@ public class FavoriteService {
     }
 
     // 즐겨찾기 목록 조회
-    public List<FavoriteResponse> findAll() {
+    public List<FavoriteResponse> findAll(Long memberId) {
 
         return favoriteRepository
-                .findByUserIdOrderByCreatedAtDesc(TEST_USER_ID)
+                .findByUserIdOrderByCreatedAtDesc(memberId)
                 .stream()
                 .map(FavoriteResponse::from)
                 .toList();
@@ -63,10 +60,10 @@ public class FavoriteService {
 
     // 즐겨찾기 삭제
     @Transactional
-    public void delete(Long id) {
+    public void delete(Long memberId, Long id) {
 
         Favorite favorite = favoriteRepository
-                .findByIdAndUserId(id, TEST_USER_ID)
+                .findByIdAndUserId(id, memberId)
                 .orElseThrow(() -> ApiException.notFound(
                         "FAVORITE_NOT_FOUND",
                         "즐겨찾기를 찾을 수 없습니다."
