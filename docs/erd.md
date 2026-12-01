@@ -63,4 +63,4 @@ erDiagram
 | UQ(beach_id, observed_at, source) | `@Table(uniqueConstraints = ...)` |
 | `created_at`, `updated_at` | `@PrePersist`, `@PreUpdate` 콜백 |
 
-실제 코드: `backend/src/main/java/com/hgu/bada/beach/Beach.java`, `backend/src/main/java/com/hgu/bada/observation/SeaObservation.java`
+실제 코드: `backend/src/main/java/com/hgu/bada/entity/Beach.java`, `backend/src/main/java/com/hgu/bada/entity/SeaObservation.java`
