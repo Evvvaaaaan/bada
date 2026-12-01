@@ -1,5 +1,5 @@
 import { ArrowLeft, ArrowUpRight, MapPin, Waves, Wind, Thermometer, ArrowUpDown } from "lucide-react";
-import { beachImage, fallbackImage, metrics, regionName, timeText, valueText } from "../data/oceanUi";
+import { beachImage, fallbackImage, metrics, regionName, sourceLabel, timeText, valueText } from "../data/oceanUi";
 import "../BeachDetail.css";
 import ObservationPanel from "../components/ObservationPanel";
 const icons = [Waves, Wind, Thermometer, ArrowUpDown];
@@ -18,14 +18,14 @@ function BeachDetail({ beach, beaches }) {
                     <figure className="od-photo"><img src={beachImage(beach)} alt={beach.name} onError={fallbackImage} /><figcaption>POHANG COAST / 해변 사진</figcaption></figure>
                     <section className="od-current">
                         <p className="od-kicker">CURRENT CONDITIONS</p><h2>지금, 바다의 상태</h2>
-                        <p className="od-muted">{timeText(latest?.observedAt)} · 예시 데이터</p>
+                        <p className="od-muted">{timeText(latest?.observedAt)}{latest ? ` · ${sourceLabel(latest.source)}` : ""}</p>
                         <div className="od-metrics">{metrics.map((m, i) => {const Icon = icons[i]; return <div key={m.key}><p><Icon size={18} />{m.label}</p><strong>{valueText(latest, m)}</strong><small>{m.en}</small></div>;})}</div>
                         {!latest && <p className="od-muted">아직 관측 정보가 없습니다.</p>}
                     </section>
                 </div>
                 <ObservationPanel beach={beach} />
                 <section className="od-nearby"><h2>포항의 다른 해변</h2><div>{beaches.filter(b => b.id !== beach.id).map(b => <a href={`#beach/${b.id}`} key={b.id}><img src={beachImage(b)} alt="" onError={fallbackImage} /><span>{b.name}</span><ArrowUpRight size={18} /></a>)}</div></section>
-                <footer className="od-footer">바라던 바다. · 포항 해양 관측 정보 서비스 · 현재 예시 데이터 제공</footer>
+                <footer className="od-footer">바라던 바다. · 포항 해양 관측 정보 서비스</footer>
             </div>
         </main>
     );
