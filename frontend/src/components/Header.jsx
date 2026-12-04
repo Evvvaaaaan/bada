@@ -24,7 +24,10 @@ function Header({ user, onLogout }) {
     }, []);
 
     const account = t => user
-        ? <button className={box(t)} onClick={() => { close(); onLogout(); }}>{user.nickname} · 로그아웃</button>
+        ? <>
+            {user.role === "ADMIN" && <a className={box(t)} href="#admin" onClick={close}>회원 관리</a>}
+            <button className={box(t)} onClick={() => { close(); onLogout(); }}>{user.nickname} · 로그아웃</button>
+        </>
         : <a className={box(t)} href="#login" onClick={close}>로그인</a>;
 
     return (
@@ -39,7 +42,7 @@ function Header({ user, onLogout }) {
                     <span className="text-[15px] font-semibold tracking-[0.08em]">바라던 바다.</span>
                 </a>
 
-                <div className="hidden md:flex">{account(theme)}</div>
+                <div className="hidden gap-1.5 md:flex">{account(theme)}</div>
 
                 <button className={`${box(theme)} md:hidden`} aria-label="메뉴" aria-expanded={open} aria-controls="mobile-menu"
                         onClick={() => setOpen(o => !o)}>

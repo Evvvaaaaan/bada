@@ -51,5 +51,9 @@ export const api = {
         apiFetch(`/api/beaches/${beachId}/observations?size=${size}&sort=observedAt,desc`, { auth: false }),
     login: (username, password) => apiFetch("/api/auth/login", { method: "POST", body: { username, password }, auth: false }),
     me: () => apiFetch("/api/auth/me"),
+    // 관리자 전용: 회원 목록, 로그인 내역
+    adminMembers: (page = 0, sort = "lastLoginAt,desc") => apiFetch(`/api/admin/members?page=${page}&size=20&sort=${sort}`),
+    adminLoginHistory: (page = 0, memberId) =>
+        apiFetch(`/api/admin/login-history?page=${page}&size=20${memberId ? `&memberId=${memberId}` : ""}`),
     oauthUrl: provider => `${API_BASE_URL}/oauth2/authorization/${provider}`,
 };

@@ -2,6 +2,7 @@ package com.hgu.bada.entity;
 
 import jakarta.persistence.*;
 import lombok.Getter;
+import org.hibernate.annotations.ColumnDefault;
 
 import java.time.LocalDateTime;
 
@@ -41,6 +42,12 @@ public class Member {
     @Column(nullable = false)
     private LocalDateTime createdAt;
 
+    private LocalDateTime lastLoginAt;   // 마지막 로그인 시각 (가입만 하고 로그인 기록이 없으면 null)
+
+    @Column(nullable = false)
+    @ColumnDefault("0")                  // 이미 있는 회원 행에도 0이 들어가도록 (ddl-auto: update)
+    private int loginCount;              // 로그인 성공 횟수
+
     protected Member() {
     }
 
@@ -72,5 +79,11 @@ public class Member {
 
     public void changePassword(String encodedPassword) {
         this.password = encodedPassword;
+    }
+
+    // 로그인 성공 시 호출: 마지막 로그인 시각과 횟수를 갱신
+    public void recordLogin(LocalDateTime at) {
+        this.lastLoginAt = at;
+        this.loginCount++;
     }
 }
