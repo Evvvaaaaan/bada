@@ -1,3 +1,4 @@
+import Reveal from "./Reveal";
 import { STATION, beachImage, coordText, dateLabel, fallbackImage, metrics, num } from "../data/oceanUi";
 
 const digits = { waveHeight: 2, windSpeed: 1, waterTemp: 1, tideLevel: 0 };
@@ -7,7 +8,7 @@ export default function NowSection({ featured }) {
     const l = featured?.latest;
 
     return (
-        <section id="now" className="bg-grid scroll-mt-0 bg-paper">
+        <section id="now" data-nav-theme="light" className="bg-paper">
             <div className="grid md:grid-cols-12">
                 <div className="px-4 py-20 sm:px-6 md:col-span-5 md:py-28 lg:col-span-4">
                     <h2 className="font-display text-sm tracking-[0.24em] text-ink uppercase">Now · 지금의 바다</h2>
@@ -18,8 +19,8 @@ export default function NowSection({ featured }) {
                     </p>
 
                     <dl className="mt-10 border-t border-hair">
-                        {metrics.map(m => (
-                            <div key={m.key} className="flex items-baseline justify-between gap-4 border-b border-hair py-4">
+                        {metrics.map((m, i) => (
+                            <Reveal key={m.key} delay={i * 90} className="flex items-baseline justify-between gap-4 border-b border-hair py-4">
                                 <dt className="text-sm text-muted">
                                     <span className="mr-2 font-display text-[11px] tracking-[0.2em] uppercase">{m.en}</span>
                                     {m.label}
@@ -28,7 +29,7 @@ export default function NowSection({ featured }) {
                                     {num(l?.[m.key], digits[m.key])}
                                     <span className="ml-1 font-sans text-sm text-muted">{m.unit}</span>
                                 </dd>
-                            </div>
+                            </Reveal>
                         ))}
                     </dl>
                     <p className="mt-4 text-xs leading-relaxed text-muted">파고는 조위관측소에서 측정하지 않아 표시되지 않습니다.</p>

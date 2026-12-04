@@ -7,10 +7,11 @@ function BeachCard({ beach, active, onActivate }) {
     const folded = active ? "" : "md:pointer-events-none md:translate-y-4 md:opacity-0";
 
     return (
-        <article onMouseEnter={onActivate} onFocus={onActivate} style={{ flexGrow: active ? 5 : 1 }}
-                 className="relative h-[400px] overflow-hidden bg-abyss text-white transition-[flex-grow] duration-700 ease-[cubic-bezier(.2,.7,.2,1)] md:h-auto md:basis-0">
+        <article onMouseEnter={onActivate} onFocus={onActivate} data-cursor={active ? "자세히 보기" : "펼치기"}
+                 onClick={() => { if (active) window.location.hash = `beach/${beach.id}`; }} style={{ flexGrow: active ? 5 : 1 }}
+                 className="relative h-[400px] cursor-pointer overflow-hidden bg-abyss text-white transition-[flex-grow] duration-700 ease-[cubic-bezier(.2,.7,.2,1)] md:h-auto md:basis-0">
             <img src={beachImage(beach)} alt={beach.name} onError={fallbackImage}
-                 className={`absolute inset-0 h-full w-full object-cover transition duration-700 ${active ? "" : "md:scale-110 md:opacity-55"}`} />
+                 className={`absolute inset-0 h-full w-full object-cover transition duration-700 ${active ? "" : "md:scale-110 md:opacity-55 md:blur-[6px]"}`} />
             <div className="absolute inset-0 bg-gradient-to-t from-abyss/85 via-abyss/15 to-transparent" />
 
             <button type="button" onClick={onActivate} aria-expanded={active}
