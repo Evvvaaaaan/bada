@@ -36,6 +36,11 @@ spring:
             user-info-uri: https://kapi.kakao.com/v2/user/me
             user-name-attribute: id
 
+  http:
+    client:
+      connect-timeout: 5s   # 공공데이터 API가 느려도 서버가 오래 묶이지 않도록
+      read-timeout: 15s
+
 server:
   port: ${PORT:8080}
   # Render는 HTTPS를 받아 HTTP로 넘겨준다. X-Forwarded-* 헤더를 믿어야 OAuth 돌아올 주소가 https://로 만들어진다
@@ -51,3 +56,6 @@ app:
   admin:
     username: ${ADMIN_USERNAME:}
     password: ${ADMIN_PASSWORD:}
+  public-data:
+    base-url: https://apis.data.go.kr
+    service-key: ${DATA_GO_KR_KEY:}  # data.go.kr 일반 인증키(Decoding). 비어 있으면 수집하지 않는다
