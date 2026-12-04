@@ -118,7 +118,6 @@ function App() {
 
     return (
         <div className="min-h-screen">
-            <div aria-hidden="true" className="bg-grid pointer-events-none fixed inset-0 z-[25]" />
             <Cursor />
             <div hidden={isDetail}>
                 <Header user={user} onLogout={handleLogout} />
