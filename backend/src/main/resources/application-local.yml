@@ -1,0 +1,5 @@
+# 로컬 개발 전용(--spring.profiles.active=local). 운영(Render)에서는 쓰지 않는다
+app:
+  jwt:
+    secret: ${JWT_SECRET:local-dev-only-jwt-secret-change-me-0123456789}
+  frontend-url: ${FRONTEND_URL:http://localhost:5173}
