@@ -46,6 +46,7 @@ export async function apiFetch(path, { method = "GET", body, auth = true } = {})
 
 export const api = {
     beaches: () => apiFetch("/api/beaches", { auth: false }),
+    beach: id => apiFetch(`/api/beaches/${id}`, { auth: false }),
     observations: (beachId, size = 24) =>
         apiFetch(`/api/beaches/${beachId}/observations?size=${size}&sort=observedAt,desc`, { auth: false }),
     login: (username, password) => apiFetch("/api/auth/login", { method: "POST", body: { username, password }, auth: false }),
