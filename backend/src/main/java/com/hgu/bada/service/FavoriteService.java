@@ -1,11 +1,13 @@
 
-package com.hgu.bada.favorite;
+package com.hgu.bada.service;
 
-import com.hgu.bada.beach.Beach;
-import com.hgu.bada.beach.BeachRepository;
 import com.hgu.bada.common.ApiException;
-import com.hgu.bada.favorite.dto.FavoriteRequest;
-import com.hgu.bada.favorite.dto.FavoriteResponse;
+import com.hgu.bada.dto.FavoriteRequest;
+import com.hgu.bada.dto.FavoriteResponse;
+import com.hgu.bada.entity.Beach;
+import com.hgu.bada.entity.Favorite;
+import com.hgu.bada.repository.BeachRepository;
+import com.hgu.bada.repository.FavoriteRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

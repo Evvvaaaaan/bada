@@ -1,11 +1,14 @@
-package com.hgu.bada.observation;
+package com.hgu.bada.service;
 
-import com.hgu.bada.beach.Beach;
-import com.hgu.bada.beach.BeachRepository;
 import com.hgu.bada.common.ApiException;
 import com.hgu.bada.common.PageResponse;
-import com.hgu.bada.observation.dto.ObservationRequest;
-import com.hgu.bada.observation.dto.ObservationResponse;
+import com.hgu.bada.dto.ObservationRequest;
+import com.hgu.bada.dto.ObservationResponse;
+import com.hgu.bada.entity.Beach;
+import com.hgu.bada.entity.SeaObservation;
+import com.hgu.bada.entity.Source;
+import com.hgu.bada.repository.BeachRepository;
+import com.hgu.bada.repository.SeaObservationRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;

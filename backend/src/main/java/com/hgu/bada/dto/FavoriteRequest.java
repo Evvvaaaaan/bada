@@ -1,4 +1,4 @@
-package com.hgu.bada.favorite.dto;
+package com.hgu.bada.dto;
 
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;

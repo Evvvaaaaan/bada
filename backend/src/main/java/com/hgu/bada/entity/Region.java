@@ -1,4 +1,4 @@
-package com.hgu.bada.beach;
+package com.hgu.bada.entity;
 
 public enum Region {
     NAM, // 남구

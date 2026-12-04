@@ -1,4 +1,4 @@
-package com.hgu.bada.beach;
+package com.hgu.bada.entity;
 
 import jakarta.persistence.*;
 import lombok.Getter;

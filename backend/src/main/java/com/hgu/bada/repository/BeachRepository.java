@@ -1,5 +1,7 @@
-package com.hgu.bada.beach;
+package com.hgu.bada.repository;
 
+import com.hgu.bada.entity.Beach;
+import com.hgu.bada.entity.Region;
 import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.List;
 

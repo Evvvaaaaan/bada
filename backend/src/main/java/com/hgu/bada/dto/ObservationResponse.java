@@ -1,7 +1,7 @@
-package com.hgu.bada.observation.dto;
+package com.hgu.bada.dto;
 
-import com.hgu.bada.observation.SeaObservation;
-import com.hgu.bada.observation.Source;
+import com.hgu.bada.entity.SeaObservation;
+import com.hgu.bada.entity.Source;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 

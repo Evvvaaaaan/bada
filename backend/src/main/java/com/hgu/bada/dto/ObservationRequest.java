@@ -1,4 +1,4 @@
-package com.hgu.bada.observation.dto;
+package com.hgu.bada.dto;
 
 import jakarta.validation.constraints.*;
 import java.math.BigDecimal;

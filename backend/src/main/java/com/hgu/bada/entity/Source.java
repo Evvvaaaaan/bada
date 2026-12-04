@@ -1,4 +1,4 @@
-package com.hgu.bada.observation;
+package com.hgu.bada.entity;
 
 // 관측 기록이 어디서 왔는지
 public enum Source {
