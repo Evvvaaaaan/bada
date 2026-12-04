@@ -2,15 +2,30 @@ import { ArrowLeft, ArrowUpRight, MapPin, Waves, Wind, Thermometer, ArrowUpDown 
 import { beachImage, fallbackImage, metrics, regionName, timeText, valueText } from "../data/oceanUi";
 import "../BeachDetail.css";
 import ObservationPanel from "../components/ObservationPanel";
+import FavoriteButton from "../components/FavoriteButton";
 const icons = [Waves, Wind, Thermometer, ArrowUpDown];
-function BeachDetail({ beach, beaches }) {
+function BeachDetail({
+                         beach,
+                         beaches,
+                         isFavorite,
+                         onToggleFavorite,
+                         favoriteBusy
+                     }) {
     const latest = beach.latest;
     return (
         <main className="ocean-detail">
             <div className="od-wrap">
                 <nav className="od-nav"><a href="#beaches"><ArrowLeft size={18} /> 해변 탐색</a><a href="#home"><Waves size={22} /> 바라던 바다.</a></nav>
                 <div className="od-heading">
-                    <div><p className="od-kicker">POHANG / {regionName(beach.region)}</p><h1>{beach.name}</h1><p><MapPin size={16} /> 경상북도 포항시 {regionName(beach.region)}</p></div>
+                    <div><p className="od-kicker">POHANG / {regionName(beach.region)}</p><div className="od-title-row">
+                        <h1>{beach.name}</h1>
+
+                        <FavoriteButton
+                            active={isFavorite}
+                            disabled={favoriteBusy}
+                            onClick={() => onToggleFavorite(beach.id)}
+                        />
+                    </div><p><MapPin size={16} /> 경상북도 포항시 {regionName(beach.region)}</p></div>
                     <label className="od-switch">다른 해변 <select value={beach.id} onChange={e => window.location.hash = `beach/${e.target.value}`}>{beaches.map(b => <option key={b.id} value={b.id}>{b.name}</option>)}</select></label>
                 </div>
                 <div className="od-tabs"><a href="#beaches">목록</a><span>최신 관측</span><button type="button" onClick={() => document.getElementById("observations")?.scrollIntoView({behavior:"smooth"})}>관측 기록</button></div>
