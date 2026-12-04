@@ -1,28 +1,53 @@
-* {
-  box-sizing: border-box;
+@import "tailwindcss";
+
+/* 디자인 토큰. 화면 폭 기준은 기존 디자인(600 / 820 / 1100px)에 맞췄다 */
+@theme {
+  --breakpoint-sm: 600px;
+  --breakpoint-md: 820px;
+  --breakpoint-lg: 1100px;
+
+  --font-sans: "Pretendard", "Noto Sans KR", sans-serif;
+
+  --color-navy: #16324a;
+  --color-ink: #102d41;
+  --color-muted: #547080;
+  --color-accent: #48798c;
+  --color-chip: #365b6f;
+  --color-deep: #0d4160;
+  --color-sea: #167ea0;
+  --color-line: #dfe9ee;
+  --color-edge: #ccdce5;
+  --color-surface: #f5f8fa;
 }
 
-html {
-  scroll-behavior: smooth;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    line-height: normal;
+    background: #eef3f7;
+    color: #1d3248;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: default;
+  }
+
+  a:focus-visible {
+    outline: 3px solid var(--color-sea);
+    outline-offset: 3px;
+  }
 }
 
-body {
-  margin: 0;
-  font-family: "Pretendard", "Malgun Gothic", sans-serif;
-  background: #f6f5ef;
-  color: #102f39;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-button {
-  font: inherit;
-  cursor: pointer;
-}
-
-button:disabled {
-  cursor: default;
+/* 메인 히어로 배경: 바다 사진 위에 어두운 그라데이션 */
+@utility bg-hero {
+  background-image:
+    linear-gradient(180deg, rgba(8, 20, 31, 0.42) 0%, rgba(8, 20, 31, 0.26) 42%, rgba(8, 20, 31, 0.48) 100%),
+    url("/images/ocean-hero.jpg");
 }
