@@ -35,6 +35,8 @@ spring:
 
 server:
   port: ${PORT:8080}
+  # Render는 HTTPS를 받아 HTTP로 넘겨준다. X-Forwarded-* 헤더를 믿어야 OAuth 돌아올 주소가 https://로 만들어진다
+  forward-headers-strategy: framework
 
 app:
   jwt:
