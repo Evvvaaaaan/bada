@@ -3,7 +3,7 @@ const label = "font-display text-[11px] tracking-[0.25em] text-white/45 uppercas
 
 export default function Footer() {
     return (
-        <footer className="bg-abyss px-4 pt-20 pb-8 text-sm text-white/75 sm:px-6">
+        <footer data-nav-theme="dark" className="bg-abyss px-4 pt-20 pb-8 text-sm text-white/75 sm:px-6">
             <div className="mx-auto max-w-[1400px]">
                 <p aria-hidden="true" className="font-display text-[26vw] leading-[0.8] font-medium tracking-[-0.015em] text-white/90 uppercase md:text-[15vw]">
                     Bada.

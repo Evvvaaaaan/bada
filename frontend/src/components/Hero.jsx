@@ -6,7 +6,7 @@ function Hero({ featured, beachCount }) {
     const latest = featured?.latest;
 
     return (
-        <section id="home" className="relative h-svh min-h-[620px] overflow-hidden bg-abyss text-white">
+        <section id="home" data-nav-theme="dark" className="relative h-svh min-h-[620px] overflow-hidden bg-abyss text-white">
             <img src="/images/ocean-hero.jpg" alt="" className="hero-photo absolute inset-0 h-full w-full object-cover" />
             <div className="absolute inset-0 bg-gradient-to-b from-abyss/50 via-abyss/5 to-abyss/60" />
 
@@ -42,6 +42,10 @@ function Hero({ featured, beachCount }) {
                     </div>
                 </div>
             </div>
+
+            {/* 해무: 스크롤하면 안개 두 겹이 다른 속도로 올라와 다음 흰 섹션으로 이어진다 */}
+            <div aria-hidden="true" className="fog fog-far pointer-events-none absolute inset-x-[-10%] -bottom-[25%] z-20 h-[90%]" />
+            <div aria-hidden="true" className="fog fog-near pointer-events-none absolute inset-x-[-10%] -bottom-[10%] z-20 h-[80%]" />
         </section>
     );
 }

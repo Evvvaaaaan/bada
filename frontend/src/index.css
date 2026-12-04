@@ -14,6 +14,7 @@
   --color-ink: #14233a;
   --color-muted: #5d6b7e;
   --color-hair: rgb(20 35 58 / 0.09);
+  --color-gridline: rgb(120 132 148 / 0.14);   /* 사진 위·흰 바탕 위 모두 보이는 격자선 */
   --color-paper: #fbfaf7;
   --color-abyss: #070b12;
   --color-sea: #0f6f8f;
@@ -56,11 +57,11 @@
   }
 }
 
-/* 흰 바탕 위 옅은 세로 격자선 (모바일 4칸, 넓은 화면 12칸) */
+/* 페이지 전체에 고정된 옅은 세로 격자선 (모바일 4칸, 넓은 화면 12칸) */
 @utility bg-grid {
   background-image: repeating-linear-gradient(
     90deg,
-    var(--color-hair) 0 1px,
+    var(--color-gridline) 0 1px,
     transparent 1px calc(100% / var(--grid-cols))
   );
 }
@@ -80,6 +81,57 @@
   }
 }
 
+/* 해무: 흰 안개 덩어리 여러 개 + 아래쪽은 완전히 흰색 (다음 섹션 바탕색과 같다) */
+.fog {
+  opacity: 0;
+  filter: blur(28px);
+}
+
+.fog-far {
+  background:
+    radial-gradient(ellipse 32% 40% at 18% 55%, var(--color-paper) 0%, transparent 70%),
+    radial-gradient(ellipse 38% 45% at 58% 62%, var(--color-paper) 0%, transparent 70%),
+    radial-gradient(ellipse 30% 38% at 92% 50%, var(--color-paper) 0%, transparent 70%);
+}
+
+.fog-near {
+  background:
+    radial-gradient(ellipse 40% 35% at 30% 30%, var(--color-paper) 0%, transparent 72%),
+    radial-gradient(ellipse 36% 32% at 78% 36%, var(--color-paper) 0%, transparent 72%),
+    linear-gradient(to top, var(--color-paper) 38%, transparent 85%);
+}
+
+@supports (animation-timeline: scroll()) {
+  .fog-far {
+    animation: fog-rise-far linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 85vh;
+  }
+
+  .fog-near {
+    animation: fog-rise-near linear both;
+    animation-timeline: scroll(root);
+    animation-range: 8vh 100vh;
+  }
+}
+
+@keyframes fog-rise-far {
+  from { opacity: 0; transform: translateY(25%) scale(1.1); }
+  to { opacity: 0.9; transform: translateY(-35%) scale(1.1); }
+}
+
+@keyframes fog-rise-near {
+  from { opacity: 0; transform: translateY(45%); }
+  55% { opacity: 0.9; }
+  to { opacity: 1; transform: translateY(-12%); }
+}
+
+/* 스크롤에 맞춰 단어가 앞에서부터 진해진다. --p(0~1)는 ScrubText가 넣는다 */
+.scrub-word {
+  opacity: clamp(0.14, calc(var(--p, 1) * (var(--n) + 4) - var(--i)), 1);
+  transition: opacity 0.25s linear;
+}
+
 /* 조위 곡선이 화면에 들어올 때 왼쪽부터 그려지듯 나타난다 */
 
 @supports (animation-timeline: view()) {
@@ -93,7 +145,8 @@
 @media (prefers-reduced-motion: reduce) {
   .hero-word,
   .hero-photo,
-  .tide-draw {
+  .tide-draw,
+  .fog {
     animation: none;
   }
 }

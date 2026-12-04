@@ -7,6 +7,9 @@ import TideSection from "./components/TideSection";
 import StationsSection from "./components/StationsSection";
 import Footer from "./components/Footer";
 import LiveTab from "./components/LiveTab";
+import Cursor from "./components/Cursor";
+import Flyout from "./components/Flyout";
+import { scrollToElement, scrollToTop, startSmoothScroll } from "./lib/smoothScroll";
 import BeachList from "./pages/BeachList";
 import BeachDetail from "./pages/BeachDetail";
 import Login from "./pages/Login";
@@ -22,6 +25,10 @@ function App() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
     const [user, setUser] = useState(null);
+    const [guideOpen, setGuideOpen] = useState(false);
+    const closeGuide = useCallback(() => setGuideOpen(false), []);
+
+    useEffect(() => startSmoothScroll(), []);
 
     useEffect(() => {
         const handle = () => setRoute(readHash());
@@ -82,11 +89,9 @@ function App() {
 
     useEffect(() => {
         if (isDetail || isLogin) {
-            window.scrollTo({ top: 0, behavior: "instant" });
+            scrollToTop();
         } else {
-            document.getElementById(route)?.scrollIntoView({
-                behavior: "instant"
-            });
+            scrollToElement(document.getElementById(route));
         }
     }, [route, isDetail, isLogin]);
 
@@ -106,9 +111,12 @@ function App() {
 
     return (
         <div className="min-h-screen">
+            <div aria-hidden="true" className="bg-grid pointer-events-none fixed inset-0 z-[25]" />
+            <Cursor />
             <div hidden={isDetail}>
                 <Header user={user} onLogout={handleLogout} />
-                {!isDetail && <LiveTab latest={featured?.latest} />}
+                {!isDetail && <LiveTab latest={featured?.latest} open={guideOpen} onOpen={() => setGuideOpen(true)} />}
+                <Flyout open={guideOpen && !isDetail} onClose={closeGuide} latest={featured?.latest} />
 
                 <main>
                     <Hero featured={featured} beachCount={beaches.length} />

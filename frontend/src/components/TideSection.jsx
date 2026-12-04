@@ -32,7 +32,7 @@ export default function TideSection({ featured }) {
     const hasChart = points.length >= 2;
 
     return (
-        <section id="tide" className="bg-abyss px-4 py-24 text-white sm:px-6 md:py-36">
+        <section id="tide" data-nav-theme="dark" className="bg-abyss px-4 py-24 text-white sm:px-6 md:py-36">
             <div className="mx-auto max-w-[1400px]">
                 <h2 className="font-display text-sm tracking-[0.24em] text-white/70 uppercase">Tide · 바다의 숨</h2>
 

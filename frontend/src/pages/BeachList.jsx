@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Search } from "lucide-react";
 import BeachCard from "../components/BeachCard";
 import Swash from "../components/Swash";
+import Reveal from "../components/Reveal";
 
 const regions = [["ALL", "전체"], ["BUK", "북구"], ["NAM", "남구"]];
 
@@ -13,12 +14,12 @@ export default function BeachList({ beaches, loading, error, onRetry, region, se
     const active = filtered.some(b => b.id === activeId) ? activeId : filtered[0]?.id;
 
     return (
-        <section id="beaches" className="bg-grid bg-paper px-4 pt-28 pb-24 sm:px-6 md:pt-36">
+        <section id="beaches" data-nav-theme="light" className="bg-paper px-4 pt-28 pb-24 sm:px-6 md:pt-36">
             <div className="mx-auto max-w-[1400px]">
-                <div className="flex flex-col items-center text-center">
+                <Reveal className="flex flex-col items-center text-center">
                     <Swash className="text-muted">Our beaches</Swash>
                     <h2 className="mt-5 font-serif text-[44px] leading-none font-light tracking-[-0.02em] sm:text-[60px] md:text-[76px]">포항의 해변</h2>
-                </div>
+                </Reveal>
 
                 <div className="mt-14 flex flex-col gap-5 border-b border-hair pb-3 sm:flex-row sm:items-end sm:justify-between">
                     <div className="flex gap-6" role="group" aria-label="지역 선택">

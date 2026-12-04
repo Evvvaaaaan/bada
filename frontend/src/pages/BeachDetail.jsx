@@ -54,7 +54,7 @@ function BeachDetail({ beach, beaches }) {
                 </div>
             </section>
 
-            <section className="bg-grid bg-paper px-4 py-20 sm:px-6 md:py-28">
+            <section className="bg-paper px-4 py-20 sm:px-6 md:py-28">
                 <div className="mx-auto grid max-w-[1400px] gap-12 md:grid-cols-12">
                     <div className="md:col-span-4">
                         <h2 className="font-display text-sm tracking-[0.24em] uppercase">Current · 지금, 바다의 상태</h2>
@@ -91,7 +91,7 @@ function BeachDetail({ beach, beaches }) {
                         <h2 className="font-serif text-[32px] font-light">포항의 다른 해변</h2>
                         <div className="mt-8 grid gap-3 md:grid-cols-3">
                             {others.map(b => (
-                                <a key={b.id} href={`#beach/${b.id}`} className="group relative block h-64 overflow-hidden bg-abyss text-white">
+                                <a key={b.id} href={`#beach/${b.id}`} data-cursor="자세히 보기" className="group relative block h-64 overflow-hidden bg-abyss text-white">
                                     <img src={beachImage(b)} alt="" onError={fallbackImage}
                                          className="absolute inset-0 h-full w-full object-cover opacity-80 transition duration-700 group-hover:scale-105" />
                                     <div className="absolute inset-0 bg-gradient-to-t from-abyss/80 to-transparent" />
