@@ -5,7 +5,6 @@ import BeachList from "./pages/BeachList";
 import BeachDetail from "./pages/BeachDetail";
 import Login from "./pages/Login";
 import { api, tokenStore } from "./api/client";
-import "./App.css";
 
 const readHash = () => window.location.hash.slice(1) || "home";
 
@@ -95,7 +94,7 @@ function App() {
 
     if (isLogin) {
         return (
-            <div className="app-shell">
+            <div className="min-h-screen">
                 <Login
                     onLogin={handleLogin}
                     oauthError={route.includes("error=oauth")}
@@ -105,7 +104,7 @@ function App() {
     }
 
     return (
-        <div className="app-shell">
+        <div className="min-h-screen">
             <div hidden={isDetail}>
                 <Header user={user} onLogout={handleLogout} />
 
@@ -140,8 +139,8 @@ function App() {
                         beaches={beaches}
                     />
                 ) : (
-                    <main style={{ padding: "40px" }}>
-                        <h1>{loading ? "해변 정보를 불러오는 중입니다." : "해변을 찾을 수 없습니다."}</h1>
+                    <main className="p-10">
+                        <h1 className="my-[0.67em] text-[2em] font-bold">{loading ? "해변 정보를 불러오는 중입니다." : "해변을 찾을 수 없습니다."}</h1>
                         <a href="#beaches">
                             해변 목록으로 돌아가기
                         </a>
