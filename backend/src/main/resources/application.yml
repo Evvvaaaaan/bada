@@ -6,6 +6,9 @@ spring:
     username: ${DB_USERNAME:bada}
     password: ${DB_PASSWORD:}
     driver-class-name: org.mariadb.jdbc.Driver
+    hikari:
+      # Oracle 서버 MariaDB는 max_connections=30. 배포 중 새/이전 서버와 개발 서버가 겹쳐도 넘지 않도록 서버당 5개
+      maximum-pool-size: 5
   jpa:
     hibernate:
       ddl-auto: update
