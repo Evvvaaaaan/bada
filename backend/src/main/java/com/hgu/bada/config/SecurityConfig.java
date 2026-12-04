@@ -48,6 +48,8 @@ public class SecurityConfig {
                         .requestMatchers("/api/favorites/**", "/api/auth/me").authenticated()
                         // 해변·관측 기록 등록·수정·삭제는 관리자만
                         .requestMatchers("/api/beaches/**", "/api/observations/**").hasRole("ADMIN")
+                        // 공공데이터 수동 수집 등 관리 기능
+                        .requestMatchers("/api/admin/**").hasRole("ADMIN")
                         .anyRequest().denyAll())
                 .exceptionHandling(e -> e
                         .authenticationEntryPoint(restAuthErrorHandler)

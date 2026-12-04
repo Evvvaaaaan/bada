@@ -13,6 +13,7 @@ import { scrollToElement, scrollToTop, startSmoothScroll } from "./lib/smoothScr
 import BeachList from "./pages/BeachList";
 import BeachDetail from "./pages/BeachDetail";
 import Login from "./pages/Login";
+import Admin from "./pages/Admin";
 import { api, tokenStore } from "./api/client";
 
 const readHash = () => window.location.hash.slice(1) || "home";
@@ -25,6 +26,7 @@ function App() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
     const [user, setUser] = useState(null);
+    const [checking, setChecking] = useState(() => !!tokenStore.get()); // 저장된 토큰으로 내 정보를 확인하는 중
     const [guideOpen, setGuideOpen] = useState(false);
     const closeGuide = useCallback(() => setGuideOpen(false), []);
 
@@ -55,7 +57,7 @@ function App() {
 
     const loadUser = useCallback(() => {
         if (!tokenStore.get()) return;
-        api.me().then(setUser).catch(() => setUser(null));
+        api.me().then(setUser).catch(() => setUser(null)).finally(() => setChecking(false));
     }, []);
 
     useEffect(loadUser, [loadUser]);
@@ -82,21 +84,26 @@ function App() {
 
     const isDetail = route.startsWith("beach/");
     const isLogin = route.startsWith("login");
+    const isAdmin = route.startsWith("admin");
 
     const beach = beaches.find(
         (b) => String(b.id) === route.slice(6)
     );
 
     useEffect(() => {
-        if (isDetail || isLogin) {
+        if (isDetail || isLogin || isAdmin) {
             scrollToTop();
         } else {
             scrollToElement(document.getElementById(route));
         }
-    }, [route, isDetail, isLogin]);
+    }, [route, isDetail, isLogin, isAdmin]);
 
     // 영일대(없으면 관측값이 있는 첫 해변)를 메인 화면의 기준 해변으로 쓴다
     const featured = beaches.find(b => b.latest && b.name.includes("영일대")) || beaches.find(b => b.latest);
+
+    if (isAdmin) {
+        return <Admin user={user} checking={checking} />;
+    }
 
     if (isLogin) {
         return (
