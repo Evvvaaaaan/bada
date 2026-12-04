@@ -1,34 +1,43 @@
 @import "tailwindcss";
 
-/* 디자인 토큰. 화면 폭 기준은 기존 디자인(600 / 820 / 1100px)에 맞췄다 */
+/* 디자인 토큰. 화면 폭 기준: 600 / 820 / 1100px */
 @theme {
   --breakpoint-sm: 600px;
   --breakpoint-md: 820px;
   --breakpoint-lg: 1100px;
 
-  --font-sans: "Pretendard", "Noto Sans KR", sans-serif;
+  --font-sans: "Pretendard Variable", "Pretendard", "Noto Sans KR", sans-serif;
+  --font-display: "Oswald", "Pretendard Variable", sans-serif;     /* 큰 영문 압축체 제목, 작은 라벨 */
+  --font-serif: "Noto Serif KR", serif;                            /* 한글 제목, 큰 숫자 */
+  --font-script: "Cormorant Garamond", "Noto Serif KR", serif;     /* 이탤릭 영문 장식 문구 */
 
-  --color-navy: #16324a;
-  --color-ink: #102d41;
-  --color-muted: #547080;
-  --color-accent: #48798c;
-  --color-chip: #365b6f;
-  --color-deep: #0d4160;
-  --color-sea: #167ea0;
-  --color-line: #dfe9ee;
-  --color-edge: #ccdce5;
-  --color-surface: #f5f8fa;
+  --color-ink: #14233a;
+  --color-muted: #5d6b7e;
+  --color-hair: rgb(20 35 58 / 0.09);
+  --color-paper: #fbfaf7;
+  --color-abyss: #070b12;
+  --color-sea: #0f6f8f;
+  --color-buoy: #e8622c;   /* 강조색: 바다 위 부표 */
 }
 
 @layer base {
+  :root {
+    --grid-cols: 4;
+  }
+
+  @media (width >= 820px) {
+    :root {
+      --grid-cols: 12;
+    }
+  }
+
   html {
     scroll-behavior: smooth;
   }
 
   body {
-    line-height: normal;
-    background: #eef3f7;
-    color: #1d3248;
+    background: var(--color-paper);
+    color: var(--color-ink);
   }
 
   button {
@@ -39,15 +48,75 @@
     cursor: default;
   }
 
-  a:focus-visible {
-    outline: 3px solid var(--color-sea);
+  a:focus-visible,
+  button:focus-visible,
+  select:focus-visible {
+    outline: 2px solid var(--color-buoy);
     outline-offset: 3px;
   }
 }
 
-/* 메인 히어로 배경: 바다 사진 위에 어두운 그라데이션 */
-@utility bg-hero {
-  background-image:
-    linear-gradient(180deg, rgba(8, 20, 31, 0.42) 0%, rgba(8, 20, 31, 0.26) 42%, rgba(8, 20, 31, 0.48) 100%),
-    url("/images/ocean-hero.jpg");
+/* 흰 바탕 위 옅은 세로 격자선 (모바일 4칸, 넓은 화면 12칸) */
+@utility bg-grid {
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--color-hair) 0 1px,
+    transparent 1px calc(100% / var(--grid-cols))
+  );
+}
+
+/* 스크롤하면 큰 제목이 흐려지며 올라가고, 사진이 살짝 확대된다 (지원 브라우저만) */
+@supports (animation-timeline: scroll()) {
+  .hero-word {
+    animation: hero-word-out linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 75vh;
+  }
+
+  .hero-photo {
+    animation: hero-photo-out linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 100vh;
+  }
+}
+
+/* 조위 곡선이 화면에 들어올 때 왼쪽부터 그려지듯 나타난다 */
+
+@supports (animation-timeline: view()) {
+  .tide-draw {
+    animation: tide-draw linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 40%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-word,
+  .hero-photo,
+  .tide-draw {
+    animation: none;
+  }
+}
+
+@keyframes hero-word-out {
+  to {
+    opacity: 0;
+    filter: blur(16px);
+    transform: translateY(-22%);
+  }
+}
+
+@keyframes hero-photo-out {
+  to {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes tide-draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
 }

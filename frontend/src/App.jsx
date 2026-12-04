@@ -1,6 +1,12 @@
 import { useCallback, useEffect, useState } from "react";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
+import Intro from "./components/Intro";
+import NowSection from "./components/NowSection";
+import TideSection from "./components/TideSection";
+import StationsSection from "./components/StationsSection";
+import Footer from "./components/Footer";
+import LiveTab from "./components/LiveTab";
 import BeachList from "./pages/BeachList";
 import BeachDetail from "./pages/BeachDetail";
 import Login from "./pages/Login";
@@ -84,13 +90,8 @@ function App() {
         }
     }, [route, isDetail, isLogin]);
 
-    const handleExplore = () => {
-        window.location.hash = "beaches";
-
-        document.getElementById("beaches")?.scrollIntoView({
-            behavior: "smooth"
-        });
-    };
+    // 영일대(없으면 관측값이 있는 첫 해변)를 메인 화면의 기준 해변으로 쓴다
+    const featured = beaches.find(b => b.latest && b.name.includes("영일대")) || beaches.find(b => b.latest);
 
     if (isLogin) {
         return (
@@ -107,16 +108,12 @@ function App() {
         <div className="min-h-screen">
             <div hidden={isDetail}>
                 <Header user={user} onLogout={handleLogout} />
+                {!isDetail && <LiveTab latest={featured?.latest} />}
 
                 <main>
-                    <Hero
-                        searchTerm={keyword}
-                        setSearchTerm={setKeyword}
-                        selectedRegion={region}
-                        setSelectedRegion={setRegion}
-                        onExplore={handleExplore}
-                        beaches={beaches}
-                    />
+                    <Hero featured={featured} beachCount={beaches.length} />
+                    <Intro featured={featured} beachCount={beaches.length} />
+                    <NowSection featured={featured} />
 
                     <BeachList
                         beaches={beaches}
@@ -128,7 +125,10 @@ function App() {
                         keyword={keyword}
                         setKeyword={setKeyword}
                     />
+                    <TideSection featured={featured} />
+                    <StationsSection beaches={beaches} />
                 </main>
+                <Footer />
             </div>
 
             {isDetail && (
