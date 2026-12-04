@@ -1,10 +1,10 @@
-
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
 import BeachList from "./pages/BeachList";
 import BeachDetail from "./pages/BeachDetail";
-import { mockBeaches } from "./data/mockData";
+import Login from "./pages/Login";
+import { api, tokenStore } from "./api/client";
 import "./App.css";
 
 const readHash = () => window.location.hash.slice(1) || "home";
@@ -13,6 +13,10 @@ function App() {
     const [route, setRoute] = useState(readHash);
     const [region, setRegion] = useState("ALL");
     const [keyword, setKeyword] = useState("");
+    const [beaches, setBeaches] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
+    const [user, setUser] = useState(null);
 
     useEffect(() => {
         const handle = () => setRoute(readHash());
@@ -24,21 +28,62 @@ function App() {
         };
     }, []);
 
-    const isDetail = route.startsWith("beach/");
+    // 상태는 응답이 온 뒤(비동기)에만 바꾼다
+    const fetchBeaches = useCallback(() => api.beaches()
+        .then(data => { setBeaches(data); setError(null); })
+        .catch(e => setError(e.message))
+        .finally(() => setLoading(false)), []);
 
-    const beach = mockBeaches.find(
+    useEffect(() => { fetchBeaches(); }, [fetchBeaches]);
+
+    const retryBeaches = () => {
+        setLoading(true);
+        fetchBeaches();
+    };
+
+    const loadUser = useCallback(() => {
+        if (!tokenStore.get()) return;
+        api.me().then(setUser).catch(() => setUser(null));
+    }, []);
+
+    useEffect(loadUser, [loadUser]);
+
+    // 소셜 로그인 후 백엔드가 #oauth?token=... 으로 돌려보낸다
+    useEffect(() => {
+        if (!route.startsWith("oauth")) return;
+        const token = new URLSearchParams(route.split("?")[1] || "").get("token");
+        if (token) tokenStore.set(token);
+        loadUser();
+        window.location.replace("#home");
+    }, [route, loadUser]);
+
+    const handleLogin = (tokenResponse) => {
+        tokenStore.set(tokenResponse.accessToken);
+        setUser(tokenResponse.member);
+        window.location.hash = "home";
+    };
+
+    const handleLogout = () => {
+        tokenStore.clear();
+        setUser(null);
+    };
+
+    const isDetail = route.startsWith("beach/");
+    const isLogin = route.startsWith("login");
+
+    const beach = beaches.find(
         (b) => String(b.id) === route.slice(6)
     );
 
     useEffect(() => {
-        if (isDetail) {
+        if (isDetail || isLogin) {
             window.scrollTo({ top: 0, behavior: "instant" });
         } else {
             document.getElementById(route)?.scrollIntoView({
                 behavior: "instant"
             });
         }
-    }, [route, isDetail]);
+    }, [route, isDetail, isLogin]);
 
     const handleExplore = () => {
         window.location.hash = "beaches";
@@ -48,10 +93,21 @@ function App() {
         });
     };
 
+    if (isLogin) {
+        return (
+            <div className="app-shell">
+                <Login
+                    onLogin={handleLogin}
+                    oauthError={route.includes("error=oauth")}
+                />
+            </div>
+        );
+    }
+
     return (
         <div className="app-shell">
             <div hidden={isDetail}>
-                <Header />
+                <Header user={user} onLogout={handleLogout} />
 
                 <main>
                     <Hero
@@ -60,11 +116,14 @@ function App() {
                         selectedRegion={region}
                         setSelectedRegion={setRegion}
                         onExplore={handleExplore}
-                        beaches={mockBeaches}
+                        beaches={beaches}
                     />
 
                     <BeachList
-                        beaches={mockBeaches}
+                        beaches={beaches}
+                        loading={loading}
+                        error={error}
+                        onRetry={retryBeaches}
                         region={region}
                         setRegion={setRegion}
                         keyword={keyword}
@@ -78,11 +137,11 @@ function App() {
                     <BeachDetail
                         key={beach.id}
                         beach={beach}
-                        beaches={mockBeaches}
+                        beaches={beaches}
                     />
                 ) : (
                     <main style={{ padding: "40px" }}>
-                        <h1>해변을 찾을 수 없습니다.</h1>
+                        <h1>{loading ? "해변 정보를 불러오는 중입니다." : "해변을 찾을 수 없습니다."}</h1>
                         <a href="#beaches">
                             해변 목록으로 돌아가기
                         </a>

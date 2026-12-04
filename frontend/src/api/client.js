@@ -1,0 +1,54 @@
+// 백엔드 REST API 호출. 주소는 VITE_API_BASE_URL(Vercel 환경변수)로 정한다
+export const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || "http://localhost:8080").replace(/\/$/, "");
+
+const TOKEN_KEY = "bada.accessToken";
+
+// 브라우저 저장소가 막혀 있어도(사생활 보호 모드 등) 화면이 깨지지 않게 try/catch로 감싼다
+export const tokenStore = {
+    get() { try { return localStorage.getItem(TOKEN_KEY); } catch { return null; } },
+    set(token) { try { localStorage.setItem(TOKEN_KEY, token); } catch { /* 저장 실패 시 이번 탭에서만 로그인 */ } },
+    clear() { try { localStorage.removeItem(TOKEN_KEY); } catch { /* 무시 */ } },
+};
+
+export class ApiError extends Error {
+    constructor(status, code, message) {
+        super(message);
+        this.status = status;
+        this.code = code;
+    }
+}
+
+export async function apiFetch(path, { method = "GET", body, auth = true } = {}) {
+    const headers = {};
+    if (body !== undefined) headers["Content-Type"] = "application/json";
+    const token = tokenStore.get();
+    if (auth && token) headers.Authorization = `Bearer ${token}`;
+
+    let response;
+    try {
+        response = await fetch(`${API_BASE_URL}${path}`, {
+            method,
+            headers,
+            body: body === undefined ? undefined : JSON.stringify(body),
+        });
+    } catch {
+        throw new ApiError(0, "NETWORK_ERROR", "서버에 연결할 수 없습니다.");
+    }
+
+    if (response.status === 204) return null;
+    const data = await response.json().catch(() => null);
+    if (!response.ok) {
+        if (response.status === 401) tokenStore.clear();
+        throw new ApiError(response.status, data?.code || "HTTP_ERROR", data?.message || `요청 실패 (${response.status})`);
+    }
+    return data;
+}
+
+export const api = {
+    beaches: () => apiFetch("/api/beaches", { auth: false }),
+    observations: (beachId, size = 24) =>
+        apiFetch(`/api/beaches/${beachId}/observations?size=${size}&sort=observedAt,desc`, { auth: false }),
+    login: (username, password) => apiFetch("/api/auth/login", { method: "POST", body: { username, password }, auth: false }),
+    me: () => apiFetch("/api/auth/me"),
+    oauthUrl: provider => `${API_BASE_URL}/oauth2/authorization/${provider}`,
+};

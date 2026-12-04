@@ -15,28 +15,33 @@ function Hero({
                   onExplore,
                   beaches,
               }) {
+    // 영일대(없으면 관측값이 있는 첫 해변)의 최신 관측값으로 요약 카드를 만든다
+    const featured = beaches.find(b => b.latest && b.name.includes("영일대")) || beaches.find(b => b.latest);
+    const latest = featured?.latest;
+    const shortName = featured ? featured.name.replace(/\s*해수욕장$/, "") : "—";
+    const show = (value, unit) => (value == null ? "—" : `${value}${unit}`);
     const summary = [
         {
-            label: "추천 해변",
-            value: "영일대",
-            sub: "가까운 도심형 해변",
+            label: "기준 해변",
+            value: shortName,
+            sub: featured ? "가장 최근 관측 기준" : "관측 정보 없음",
         },
         {
             label: "현재 파고",
-            value: "0.6m",
-            sub: "영일대 기준",
+            value: show(latest?.waveHeight, "m"),
+            sub: `${shortName} 기준`,
             icon: <Waves size={18} />,
         },
         {
             label: "현재 수온",
-            value: "14.2°C",
-            sub: "예시 관측 데이터",
+            value: show(latest?.waterTemp, "°C"),
+            sub: latest ? latest.observedAt.replace("T", " ").slice(0, 16) : "관측 정보 없음",
             icon: <Thermometer size={18} />,
         },
         {
             label: "현재 풍속",
-            value: "3.2m/s",
-            sub: "안정적인 수준",
+            value: show(latest?.windSpeed, "m/s"),
+            sub: `${shortName} 기준`,
             icon: <Wind size={18} />,
         },
     ];
@@ -104,7 +109,7 @@ function Hero({
 
                     <div className="hero-search-note">
                         <Waves size={16} />
-                        현재 화면은 예시 관측 데이터로 제공됩니다.
+                        해변별 최신 관측 기록을 보여줍니다.
                     </div>
                 </div>
 
@@ -122,7 +127,7 @@ function Hero({
                 </div>
 
                 <div className="hero-bottom-row">
-                    <span>총 {beaches.length}개의 해변 · 예시 데이터</span>
+                    <span>총 {beaches.length}개의 해변</span>
                     <span>SCROLL TO EXPLORE ↓</span>
                 </div>
             </div>
