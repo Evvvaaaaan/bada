@@ -8,14 +8,13 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.springframework.context.annotation.Profile;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-@Profile("local")
 @Tag(name = "Favorite", description = "해변 즐겨찾기 API")
 @RestController
 @RequestMapping("/api/favorites")
@@ -27,10 +26,11 @@ public class FavoriteController {
     @Operation(summary = "즐겨찾기 등록")
     @PostMapping
     public ResponseEntity<FavoriteResponse> create(
+            @AuthenticationPrincipal Long memberId,
             @Valid @RequestBody FavoriteRequest request) {
 
         FavoriteResponse response =
-                favoriteService.create(request);
+                favoriteService.create(memberId, request);
 
         return ResponseEntity
                 .status(HttpStatus.CREATED)
@@ -39,16 +39,16 @@ public class FavoriteController {
 
     @Operation(summary = "즐겨찾기 목록 조회")
     @GetMapping
-    public List<FavoriteResponse> list() {
+    public List<FavoriteResponse> list(@AuthenticationPrincipal Long memberId) {
 
-        return favoriteService.findAll();
+        return favoriteService.findAll(memberId);
     }
 
     @Operation(summary = "즐겨찾기 삭제")
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> delete(@PathVariable Long id) {
+    public ResponseEntity<Void> delete(@AuthenticationPrincipal Long memberId, @PathVariable Long id) {
 
-        favoriteService.delete(id);
+        favoriteService.delete(memberId, id);
 
         return ResponseEntity.noContent().build();
     }
