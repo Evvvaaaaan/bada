@@ -56,4 +56,17 @@ export const api = {
     adminLoginHistory: (page = 0, memberId) =>
         apiFetch(`/api/admin/login-history?page=${page}&size=20${memberId ? `&memberId=${memberId}` : ""}`),
     oauthUrl: provider => `${API_BASE_URL}/oauth2/authorization/${provider}`,
+    // 즐겨찾기 목록 조회
+    favorites: () => apiFetch("/api/favorites"),
+
+    // 즐겨찾기 등록
+        addFavorite: beachId => apiFetch("/api/favorites", {
+            method: "POST",
+            body: { beachId },
+        }),
+
+    // 즐겨찾기 삭제
+        removeFavorite: id => apiFetch(`/api/favorites/${id}`, {
+            method: "DELETE",
+        }),
 };

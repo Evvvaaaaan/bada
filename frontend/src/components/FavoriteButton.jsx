@@ -8,18 +8,28 @@ export default function FavoriteButton({
     return (
         <button
             type="button"
-            className={`favorite-button ${active ? "active" : ""}`}
-            aria-label={active ? "즐겨찾기 해제" : "즐겨찾기 등록"}
+            aria-label={
+                active ? "즐겨찾기 해제" : "즐겨찾기 등록"
+            }
             aria-pressed={active}
             disabled={disabled}
-            onClick={(e) => {
+            onClick={e => {
                 e.preventDefault();
                 e.stopPropagation();
                 onClick();
             }}
+            className={`relative z-10 inline-flex size-10
+                shrink-0 items-center justify-center
+                rounded-full border transition-colors
+                disabled:cursor-not-allowed disabled:opacity-50
+                ${
+                active
+                    ? "border-buoy bg-buoy text-white"
+                    : "border-hair bg-paper text-ink hover:text-buoy"
+            }`}
         >
             <Heart
-                size={21}
+                size={19}
                 fill={active ? "currentColor" : "none"}
             />
         </button>

@@ -1,3 +1,4 @@
+import FavoriteButton from "../components/FavoriteButton";
 import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight, Waves } from "lucide-react";
 import { api } from "../api/client";
@@ -8,7 +9,7 @@ import Footer from "../components/Footer";
 const box = "rounded-[3px] bg-white/14 px-3.5 py-2 text-[13px] text-white backdrop-blur-md transition hover:bg-white/28";
 const digits = { waveHeight: 2, windSpeed: 1, waterTemp: 1, tideLevel: 0 };
 
-function BeachDetail({ beach, beaches }) {
+function BeachDetail({beach, beaches, isFavorite, onToggleFavorite, favoriteBusy}) {
     const [detail, setDetail] = useState(null);   // 좌표·설명·관측소 코드 (목록 API에는 없다)
     const latest = beach.latest;
 
@@ -57,7 +58,17 @@ function BeachDetail({ beach, beaches }) {
             <section className="bg-paper px-4 py-20 sm:px-6 md:py-28">
                 <div className="mx-auto grid max-w-[1400px] gap-12 md:grid-cols-12">
                     <div className="md:col-span-4">
-                        <h2 className="font-display text-sm tracking-[0.24em] uppercase">Current · 지금, 바다의 상태</h2>
+                        <div className="flex items-center justify-between gap-3">
+                            <h2 className="font-display text-sm tracking-[0.24em] uppercase">
+                                Current · 지금, 바다의 상태
+                            </h2>
+
+                            <FavoriteButton
+                                active={isFavorite}
+                                disabled={favoriteBusy}
+                                onClick={() => onToggleFavorite(beach.id)}
+                            />
+                        </div>
                         <p className="mt-4 text-sm leading-relaxed text-muted">
                             {latest ? `${dateLabel(latest.observedAt)} · ${sourceLabel(latest.source)}` : "아직 관측 정보가 없습니다."}
                         </p>
