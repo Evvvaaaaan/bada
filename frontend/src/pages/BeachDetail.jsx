@@ -1,3 +1,4 @@
+import BeachPhotoGallery from "../components/BeachPhotoGallery";
 import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight, Waves } from "lucide-react";
 import { api } from "../api/client";
@@ -84,6 +85,12 @@ function BeachDetail({ beach, beaches }) {
             </section>
 
             <ObservationPanel beach={beach} />
+
+            <BeachPhotoGallery
+                key={beach.id}
+                beachId={beach.id}
+                beachName={beach.name}
+            />
 
             {others.length > 0 && (
                 <section className="bg-paper px-4 pb-24 sm:px-6">

@@ -20,7 +20,11 @@ export class ApiError extends Error {
 
 export async function apiFetch(path, { method = "GET", body, auth = true } = {}) {
     const headers = {};
-    if (body !== undefined) headers["Content-Type"] = "application/json";
+    const isFormData = body instanceof FormData;
+
+    if (body !== undefined && !isFormData) {
+        headers["Content-Type"] = "application/json";
+    }
     const token = tokenStore.get();
     if (auth && token) headers.Authorization = `Bearer ${token}`;
 
@@ -29,7 +33,11 @@ export async function apiFetch(path, { method = "GET", body, auth = true } = {})
         response = await fetch(`${API_BASE_URL}${path}`, {
             method,
             headers,
-            body: body === undefined ? undefined : JSON.stringify(body),
+            body: body === undefined
+                ? undefined
+                : isFormData
+                    ? body
+                    : JSON.stringify(body),
         });
     } catch {
         throw new ApiError(0, "NETWORK_ERROR", "서버에 연결할 수 없습니다.");
@@ -56,4 +64,35 @@ export const api = {
     adminLoginHistory: (page = 0, memberId) =>
         apiFetch(`/api/admin/login-history?page=${page}&size=20${memberId ? `&memberId=${memberId}` : ""}`),
     oauthUrl: provider => `${API_BASE_URL}/oauth2/authorization/${provider}`,
+    // 해변 사진 목록 조회
+    beachPhotos: beachId =>
+        apiFetch(`/api/beaches/${beachId}/photos`, {
+            auth: false
+        }),
+
+    // 관리자 사진 업로드
+        uploadBeachPhoto: (beachId, file) => {
+            const formData = new FormData();
+            formData.append("file", file);
+
+            return apiFetch(`/api/beaches/${beachId}/photos`, {
+                method: "POST",
+                body: formData
+            });
+        },
+
+    // 관리자 사진 삭제
+        deleteBeachPhoto: (beachId, photoId) =>
+            apiFetch(`/api/beaches/${beachId}/photos/${photoId}`, {
+                method: "DELETE"
+            }),
+
+    // 사진 보기 URL
+        beachPhotoUrl: (beachId, photoId) =>
+            `${API_BASE_URL}/api/beaches/${beachId}/photos/${photoId}`,
+
+    // 원본 다운로드 URL
+        beachPhotoDownloadUrl: (beachId, photoId) =>
+            `${API_BASE_URL}/api/beaches/${beachId}/photos/${photoId}/download`,
+
 };
