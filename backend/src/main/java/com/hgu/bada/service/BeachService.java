@@ -1,5 +1,6 @@
 package com.hgu.bada.service;
 
+import com.hgu.bada.repository.BeachPhotoRepository;
 import com.hgu.bada.common.ApiException;
 import com.hgu.bada.dto.BeachDetailResponse;
 import com.hgu.bada.dto.BeachRequest;
@@ -24,6 +25,7 @@ public class BeachService {
     private final BeachRepository beachRepository;
     private final SeaObservationRepository observationRepository;
     private final FavoriteRepository favoriteRepository;
+    private final BeachPhotoRepository beachPhotoRepository;
 
     // 목록: 조건에 따라 다른 Query Method를 사용
     public List<BeachSummaryResponse> findAll(Region region, String keyword) {
@@ -77,6 +79,7 @@ public class BeachService {
 
         favoriteRepository.deleteByBeachId(id);
         observationRepository.deleteByBeachId(id); // FK 때문에 관측 기록을 먼저 삭제
+        beachPhotoRepository.deleteByBeachId(id);
         beachRepository.delete(beach);
     }
 

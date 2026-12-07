@@ -1,6 +1,10 @@
 spring:
   application:
     name: bada
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
   datasource:
     url: ${DB_URL:jdbc:mariadb://localhost:3306/bada}
     username: ${DB_USERNAME:bada}
