@@ -1,5 +1,6 @@
 package com.hgu.bada.service;
 
+import com.hgu.bada.repository.PostLikeRepository;
 import com.hgu.bada.common.ApiException;
 import com.hgu.bada.dto.PostRequest;
 import com.hgu.bada.dto.PostResponse;
@@ -26,6 +27,7 @@ public class PostService {
     private final PostMediaRepository postMediaRepository;
     private final MemberRepository memberRepository;
     private final BeachRepository beachRepository;
+    private final PostLikeRepository postLikeRepository;
 
     // 게시물 등록
     @Transactional
@@ -116,9 +118,15 @@ public class PostService {
 
         validateOwner(post, memberId);
 
+        // 관련 좋아요 삭제
+        postLikeRepository.deleteByPostId(id);
+        postLikeRepository.flush();
+
+        // 관련 사진 삭제
         postMediaRepository.deleteByPostId(id);
         postMediaRepository.flush();
 
+        // 게시물 삭제
         postRepository.delete(post);
     }
 
