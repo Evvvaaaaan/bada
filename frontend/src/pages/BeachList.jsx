@@ -6,7 +6,7 @@ import Reveal from "../components/Reveal";
 
 const regions = [["ALL", "전체"], ["BUK", "북구"], ["NAM", "남구"]];
 
-export default function BeachList({ beaches, loading, error, onRetry, region, setRegion, keyword, setKeyword }) {
+export default function BeachList({beaches, loading, error, onRetry, region, setRegion, keyword, setKeyword, favoriteIds = [], onToggleFavorite, favoriteBusy}) {
     const [activeId, setActiveId] = useState(null);
     const filtered = beaches.filter(b => (region === "ALL" || b.region === region)
         && b.name.replace(/\s/g, "").includes(keyword.replace(/\s/g, "")));
@@ -51,7 +51,15 @@ export default function BeachList({ beaches, loading, error, onRetry, region, se
                 ) : filtered.length ? (
                     <div className="flex flex-col gap-3 md:h-[580px] md:flex-row md:gap-2">
                         {filtered.map(beach => (
-                            <BeachCard key={beach.id} beach={beach} active={beach.id === active} onActivate={() => setActiveId(beach.id)} />
+                            <BeachCard
+                                key={beach.id}
+                                beach={beach}
+                                active={beach.id === active}
+                                onActivate={() => setActiveId(beach.id)}
+                                isFavorite={favoriteIds.includes(beach.id)}
+                                onToggleFavorite={onToggleFavorite}
+                                favoriteBusy={favoriteBusy}
+                            />
                         ))}
                     </div>
                 ) : (

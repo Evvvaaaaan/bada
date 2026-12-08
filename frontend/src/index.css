@@ -14,7 +14,6 @@
   --color-ink: #14233a;
   --color-muted: #5d6b7e;
   --color-hair: rgb(20 35 58 / 0.09);
-  --color-gridline: rgb(120 132 148 / 0.14);   /* 사진 위·흰 바탕 위 모두 보이는 격자선 */
   --color-paper: #fbfaf7;
   --color-abyss: #070b12;
   --color-sea: #0f6f8f;
@@ -22,16 +21,6 @@
 }
 
 @layer base {
-  :root {
-    --grid-cols: 4;
-  }
-
-  @media (width >= 820px) {
-    :root {
-      --grid-cols: 12;
-    }
-  }
-
   html {
     scroll-behavior: smooth;
   }
@@ -55,15 +44,6 @@
     outline: 2px solid var(--color-buoy);
     outline-offset: 3px;
   }
-}
-
-/* 페이지 전체에 고정된 옅은 세로 격자선 (모바일 4칸, 넓은 화면 12칸) */
-@utility bg-grid {
-  background-image: repeating-linear-gradient(
-    90deg,
-    var(--color-gridline) 0 1px,
-    transparent 1px calc(100% / var(--grid-cols))
-  );
 }
 
 /* 스크롤하면 큰 제목이 흐려지며 올라가고, 사진이 살짝 확대된다 (지원 브라우저만) */

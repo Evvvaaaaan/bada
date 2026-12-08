@@ -46,6 +46,10 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/api/auth/login").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/beaches/**", "/api/observations/**").permitAll()
                         .requestMatchers("/api/favorites/**", "/api/auth/me").authenticated()
+                        // SNS 게시물 조회는 누구나 가능
+                        .requestMatchers(HttpMethod.GET, "/api/posts", "/api/posts/**").permitAll()
+                        // SNS 게시물 등록, 수정, 삭제는 로그인 필요
+                        .requestMatchers("/api/posts", "/api/posts/**").authenticated()
                         // 해변·관측 기록 등록·수정·삭제는 관리자만
                         .requestMatchers("/api/beaches/**", "/api/observations/**").hasRole("ADMIN")
                         // 공공데이터 수동 수집 등 관리 기능
