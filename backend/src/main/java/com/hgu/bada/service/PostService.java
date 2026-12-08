@@ -1,5 +1,6 @@
 package com.hgu.bada.service;
 
+import com.hgu.bada.repository.PostCommentRepository;
 import com.hgu.bada.repository.PostLikeRepository;
 import com.hgu.bada.common.ApiException;
 import com.hgu.bada.dto.PostRequest;
@@ -23,6 +24,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional(readOnly = true)
 public class PostService {
 
+    private final PostCommentRepository postCommentRepository;
     private final PostRepository postRepository;
     private final PostMediaRepository postMediaRepository;
     private final MemberRepository memberRepository;
@@ -118,6 +120,13 @@ public class PostService {
 
         validateOwner(post, memberId);
 
+        // 관련 대댓글 삭제
+        postCommentRepository.deleteRepliesByPostId(id);
+
+        // 관련 일반 댓글 삭제
+        postCommentRepository.deleteRootCommentsByPostId(id);
+        postCommentRepository.flush();
+
         // 관련 좋아요 삭제
         postLikeRepository.deleteByPostId(id);
         postLikeRepository.flush();
@@ -127,7 +136,7 @@ public class PostService {
         postMediaRepository.flush();
 
         // 게시물 삭제
-        postRepository.delete(post);
+        postRepository.deleteById(id);
     }
 
     // 게시물 존재 여부 확인
