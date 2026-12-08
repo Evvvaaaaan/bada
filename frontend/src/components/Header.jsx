@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Menu, Waves, X } from "lucide-react";
+import { Menu, Waves, X, Heart } from "lucide-react";
 
 // 메뉴바는 화면 위에 고정되고, 바로 아래 섹션의 data-nav-theme(dark/light)에 따라 색이 바뀐다
 const tone = {
@@ -9,7 +9,7 @@ const tone = {
 const box = theme => `rounded-[3px] px-3.5 py-2 text-[13px] backdrop-blur-md transition duration-500 ${tone[theme]}`;
 const links = [["#beaches", "해변"], ["#now", "지금의 바다"], ["#tide", "관측 기록"], ["#stations", "관측 지점"]];
 
-function Header({ user, onLogout }) {
+function Header({ user, onLogout, favoriteCount = 0 }) {
     const [open, setOpen] = useState(false);
     const [theme, setTheme] = useState("dark");
     const close = () => setOpen(false);
@@ -25,10 +25,42 @@ function Header({ user, onLogout }) {
 
     const account = t => user
         ? <>
-            {user.role === "ADMIN" && <a className={box(t)} href="#admin" onClick={close}>회원 관리</a>}
-            <button className={box(t)} onClick={() => { close(); onLogout(); }}>{user.nickname} · 로그아웃</button>
+            <a
+                className={`${box(t)} inline-flex items-center gap-2`}
+                href="#favorites"
+                onClick={close}
+            >
+                <Heart size={16} />
+                즐겨찾기 {favoriteCount}
+            </a>
+
+            {user.role === "ADMIN" && (
+                <a
+                    className={box(t)}
+                    href="#admin"
+                    onClick={close}
+                >
+                    회원 관리
+                </a>
+            )}
+
+            <button
+                className={box(t)}
+                onClick={() => {
+                    close();
+                    onLogout();
+                }}
+            >
+                {user.nickname} · 로그아웃
+            </button>
         </>
-        : <a className={box(t)} href="#login" onClick={close}>로그인</a>;
+        : <a
+            className={box(t)}
+            href="#login"
+            onClick={close}
+        >
+            로그인
+        </a>;
 
     return (
         <header className="fixed inset-x-0 top-0 z-30 px-4 pt-4 sm:px-6 sm:pt-5">
