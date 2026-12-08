@@ -1,3 +1,4 @@
+import CommunityPreview from "./components/community/CommunityPreview";
 import Community from "./pages/Community";
 import Favorites from "./pages/Favorites";
 import { useCallback, useEffect, useState } from "react";
@@ -376,6 +377,8 @@ function App() {
                     <TideSection featured={featured} />
 
                     <StationsSection beaches={beaches} />
+
+                    {!isDetail && <CommunityPreview />}
                 </main>
 
                 <Footer />

@@ -3,7 +3,9 @@ import { MessageCircle, X } from "lucide-react";
 import { api } from "../../api/client";
 import CommentItem from "./CommentItem";
 
-function CommentSection({ postId, user }) {
+function CommentSection({
+                            postId, user, actions, children
+                        }) {
 
     const [comments, setComments] = useState([]);
     const [open, setOpen] = useState(false);
@@ -141,8 +143,10 @@ function CommentSection({ postId, user }) {
     return (
         <div className="w-full">
 
-            {/* 댓글 버튼 */}
-            <button
+            {/* 좋아요 및 댓글 버튼 */}
+            <div className="flex items-center gap-5">
+                {actions}
+                <button
                 type="button"
                 aria-expanded={open}
                 onClick={() => setOpen(prev => !prev)}
@@ -153,7 +157,10 @@ function CommentSection({ postId, user }) {
                 <span className="text-sm font-medium">
                     {count}
                 </span>
-            </button>
+                </button>
+            </div>
+
+            {children}
 
             {/* 댓글 펼치기 */}
             {open && (
