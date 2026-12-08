@@ -171,4 +171,19 @@ export const api = {
         apiFetch(`/api/posts/${postId}/media/${mediaId}`, {
             method: "DELETE"
         }),
+    // SNS 좋아요 조회
+    postLikes: postId =>
+        apiFetch(`/api/posts/${postId}/likes`),
+
+    // SNS 좋아요 등록
+    addPostLike: postId =>
+        apiFetch(`/api/posts/${postId}/likes`, {
+            method: "POST"
+        }),
+
+    // SNS 좋아요 취소
+    removePostLike: postId =>
+        apiFetch(`/api/posts/${postId}/likes`, {
+            method: "DELETE"
+        }),
 };
