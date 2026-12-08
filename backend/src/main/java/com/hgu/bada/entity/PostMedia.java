@@ -34,6 +34,10 @@ public class PostMedia {
     @Column(nullable = false)
     private Long fileSize;
 
+    @Lob
+    @Column(columnDefinition = "MEDIUMBLOB")
+    private byte[] data;
+
     @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
@@ -54,6 +58,20 @@ public class PostMedia {
         this.filePath = filePath;
         this.contentType = contentType;
         this.fileSize = fileSize;
+    }
+
+    public PostMedia(
+            Post post,
+            MediaType mediaType,
+            String fileName,
+            String filePath,
+            String contentType,
+            byte[] data
+    ) {
+        this(post, mediaType, fileName, filePath,
+                contentType, (long) data.length);
+
+        this.data = data;
     }
 
     @PrePersist
