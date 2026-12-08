@@ -1,6 +1,7 @@
 package com.hgu.bada.service;
 
 import com.hgu.bada.repository.BeachPhotoRepository;
+import com.hgu.bada.repository.PostRepository;
 import com.hgu.bada.common.ApiException;
 import com.hgu.bada.dto.BeachDetailResponse;
 import com.hgu.bada.dto.BeachRequest;
@@ -26,6 +27,7 @@ public class BeachService {
     private final SeaObservationRepository observationRepository;
     private final FavoriteRepository favoriteRepository;
     private final BeachPhotoRepository beachPhotoRepository;
+    private final PostRepository postRepository;
 
     // 목록: 조건에 따라 다른 Query Method를 사용
     public List<BeachSummaryResponse> findAll(Region region, String keyword) {
@@ -76,6 +78,14 @@ public class BeachService {
     @Transactional
     public void delete(Long id) {
         Beach beach = getBeach(id);
+
+        // 관련 SNS 게시물이 있는 해변은 삭제하지 않음
+        if (postRepository.existsByBeachId(id)) {
+            throw ApiException.conflict(
+                    "BEACH_HAS_POSTS",
+                    "관련 게시물이 있는 해변은 삭제할 수 없습니다."
+            );
+        }
 
         favoriteRepository.deleteByBeachId(id);
         observationRepository.deleteByBeachId(id); // FK 때문에 관측 기록을 먼저 삭제
