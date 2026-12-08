@@ -1,3 +1,4 @@
+import LikeButton from "./LikeButton";
 import { useEffect, useState } from "react";
 import {
     UserRound,
@@ -104,6 +105,17 @@ function PostCard({ post, user, onEdit, onDelete, refreshKey }) {
 
             {/* 게시물 내용 */}
             <div className="space-y-3 p-5">
+
+                <div className="flex items-center gap-5">
+
+                    <LikeButton
+                        key={`${post.id}-${user?.id ?? "guest"}`}
+                        postId={post.id}
+                        user={user}
+                    />
+
+                </div>
+
                 <p className="whitespace-pre-wrap break-words text-sm leading-relaxed">
                     {post.content}
                 </p>
@@ -111,6 +123,7 @@ function PostCard({ post, user, onEdit, onDelete, refreshKey }) {
                 <p className="text-xs text-muted">
                     {new Date(post.createdAt).toLocaleString("ko-KR")}
                 </p>
+
             </div>
 
         </article>
