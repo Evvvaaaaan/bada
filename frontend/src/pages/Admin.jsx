@@ -1,3 +1,4 @@
+import BeachPhotoManager from "../components/BeachPhotoManager";
 import { useEffect, useState } from "react";
 import { ArrowLeft, X } from "lucide-react";
 import { api } from "../api/client";
@@ -156,7 +157,10 @@ export default function Admin({ user, checking }) {
                 {checking ? (
                     <p className="mt-12 text-sm text-muted">로그인 정보를 확인하는 중…</p>
                 ) : isAdmin ? (
-                    <AdminTables />
+                    <>
+                        <AdminTables />
+                        <BeachPhotoManager />
+                    </>
                 ) : (
                     <p className="mt-12 text-sm text-muted">
                         관리자만 볼 수 있는 페이지입니다.{" "}
