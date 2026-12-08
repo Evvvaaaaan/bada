@@ -7,7 +7,7 @@ const tone = {
     light: "bg-ink/[0.06] text-ink hover:bg-ink/12",
 };
 const box = theme => `rounded-[3px] px-3.5 py-2 text-[13px] backdrop-blur-md transition duration-500 ${tone[theme]}`;
-const links = [["#beaches", "해변"], ["#now", "지금의 바다"], ["#tide", "관측 기록"], ["#stations", "관측 지점"]];
+const links = [["#beaches", "해변"], ["#now", "지금의 바다"], ["#tide", "관측 기록"], ["#stations", "관측 지점"], ["#community", "커뮤니티"]];
 
 function Header({ user, onLogout, favoriteCount = 0 }) {
     const [open, setOpen] = useState(false);

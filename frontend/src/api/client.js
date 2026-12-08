@@ -108,4 +108,67 @@ export const api = {
         removeFavorite: id => apiFetch(`/api/favorites/${id}`, {
             method: "DELETE",
         }),
+    // SNS 게시물 목록 조회
+    posts: (beachId, page = 0, size = 10) =>
+        apiFetch(
+            `/api/posts?page=${page}&size=${size}${beachId ? `&beachId=${beachId}` : ""}`,
+            { auth: false }
+        ),
+
+    // 게시물 상세 조회
+    post: id =>
+        apiFetch(`/api/posts/${id}`, {
+            auth: false
+        }),
+
+    // 게시물 등록
+    createPost: (beachId, content) =>
+        apiFetch("/api/posts", {
+            method: "POST",
+            body: { beachId, content }
+        }),
+
+    // 게시물 수정
+    updatePost: (id, beachId, content) =>
+        apiFetch(`/api/posts/${id}`, {
+            method: "PUT",
+            body: { beachId, content }
+        }),
+
+    // 게시물 삭제
+    deletePost: id =>
+        apiFetch(`/api/posts/${id}`, {
+            method: "DELETE"
+        }),
+
+    // 게시물 사진 목록 조회
+    postMedia: postId =>
+        apiFetch(`/api/posts/${postId}/media`, {
+            auth: false
+        }),
+
+    // 게시물 사진 업로드
+    uploadPostMedia: (postId, file) => {
+        const formData = new FormData();
+        formData.append("file", file);
+
+        return apiFetch(`/api/posts/${postId}/media`, {
+            method: "POST",
+            body: formData
+        });
+    },
+
+    // 게시물 사진 보기
+    postMediaUrl: (postId, mediaId) =>
+        `${API_BASE_URL}/api/posts/${postId}/media/${mediaId}`,
+
+    // 게시물 사진 다운로드
+    postMediaDownloadUrl: (postId, mediaId) =>
+        `${API_BASE_URL}/api/posts/${postId}/media/${mediaId}/download`,
+
+    // 게시물 사진 삭제
+    deletePostMedia: (postId, mediaId) =>
+        apiFetch(`/api/posts/${postId}/media/${mediaId}`, {
+            method: "DELETE"
+        }),
 };
