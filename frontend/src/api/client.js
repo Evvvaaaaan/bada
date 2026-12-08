@@ -186,4 +186,29 @@ export const api = {
         apiFetch(`/api/posts/${postId}/likes`, {
             method: "DELETE"
         }),
+    // 댓글 목록 조회
+    postComments: postId =>
+        apiFetch(`/api/posts/${postId}/comments`, {
+            auth: false
+        }),
+
+    // 댓글 및 대댓글 등록
+    createComment: (postId, content, parentId = null) =>
+        apiFetch(`/api/posts/${postId}/comments`, {
+            method: "POST",
+            body: { content, parentId }
+        }),
+
+    // 댓글 수정
+    updateComment: (postId, commentId, content, parentId = null) =>
+        apiFetch(`/api/posts/${postId}/comments/${commentId}`, {
+            method: "PUT",
+            body: { content, parentId }
+        }),
+
+    // 댓글 삭제
+    deleteComment: (postId, commentId) =>
+        apiFetch(`/api/posts/${postId}/comments/${commentId}`, {
+            method: "DELETE"
+        }),
 };

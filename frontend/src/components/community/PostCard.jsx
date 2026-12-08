@@ -1,3 +1,4 @@
+import CommentSection from "./CommentSection";
 import LikeButton from "./LikeButton";
 import { useEffect, useState } from "react";
 import {
@@ -107,13 +108,11 @@ function PostCard({ post, user, onEdit, onDelete, refreshKey }) {
             <div className="space-y-3 p-5">
 
                 <div className="flex items-center gap-5">
-
                     <LikeButton
                         key={`${post.id}-${user?.id ?? "guest"}`}
                         postId={post.id}
                         user={user}
                     />
-
                 </div>
 
                 <p className="whitespace-pre-wrap break-words text-sm leading-relaxed">
@@ -123,6 +122,12 @@ function PostCard({ post, user, onEdit, onDelete, refreshKey }) {
                 <p className="text-xs text-muted">
                     {new Date(post.createdAt).toLocaleString("ko-KR")}
                 </p>
+
+                <CommentSection
+                    key={`${post.id}-${user?.id ?? "guest"}`}
+                    postId={post.id}
+                    user={user}
+                />
 
             </div>
 
