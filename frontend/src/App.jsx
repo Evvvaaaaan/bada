@@ -284,11 +284,6 @@ function App() {
 
     return (
         <div className="min-h-screen">
-            <div
-                aria-hidden="true"
-                className="bg-grid pointer-events-none fixed inset-0 z-[25]"
-            />
-
             <Cursor />
 
             {/* 즐겨찾기 API 오류 메시지 */}
