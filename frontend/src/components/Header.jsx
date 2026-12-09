@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Menu, Waves, X, Heart } from "lucide-react";
+import { Menu, Waves, X, Star } from "lucide-react";
 
 // 메뉴바는 화면 위에 고정되고, 바로 아래 섹션의 data-nav-theme(dark/light)에 따라 색이 바뀐다
 const tone = {
@@ -7,12 +7,32 @@ const tone = {
     light: "bg-ink/[0.06] text-ink hover:bg-ink/12",
 };
 const box = theme => `rounded-[3px] px-3.5 py-2 text-[13px] backdrop-blur-md transition duration-500 ${tone[theme]}`;
-const links = [["#beaches", "해변"], ["#now", "지금의 바다"], ["#tide", "관측 기록"], ["#stations", "관측 지점"]];
+const links = [["#beaches", "해변"], ["#now", "지금의 바다"], ["#tide", "관측 기록"], ["#stations", "관측 지점"], ["#community", "커뮤니티"]];
 
 function Header({ user, onLogout, favoriteCount = 0 }) {
     const [open, setOpen] = useState(false);
-    const [theme, setTheme] = useState("dark");
+    const [observedTheme, setTheme] = useState("dark");
     const close = () => setOpen(false);
+
+    const [communityPage, setCommunityPage] = useState(
+        window.location.hash === "#community"
+    );
+    const theme = communityPage ? "light" : observedTheme;
+    useEffect(() => {
+        const handleHashChange = () => {
+            setCommunityPage(
+                window.location.hash === "#community"
+            );
+        };
+
+        window.addEventListener("hashchange", handleHashChange);
+
+        return () => {
+            window.removeEventListener(
+                "hashchange", handleHashChange
+            );
+        };
+    }, []);
 
     useEffect(() => {
         // 화면 맨 위의 얇은 띠(메뉴바 높이)에 걸친 섹션을 찾는다
@@ -30,7 +50,7 @@ function Header({ user, onLogout, favoriteCount = 0 }) {
                 href="#favorites"
                 onClick={close}
             >
-                <Heart size={16} />
+                <Star size={16} />
                 즐겨찾기 {favoriteCount}
             </a>
 
@@ -63,7 +83,11 @@ function Header({ user, onLogout, favoriteCount = 0 }) {
         </a>;
 
     return (
-        <header className="fixed inset-x-0 top-0 z-30 px-4 pt-4 sm:px-6 sm:pt-5">
+            <header className={`fixed inset-x-0 top-0 z-30 px-4 pt-4 sm:px-6 sm:pt-5 ${
+                communityPage
+                    ? "border-b border-hair bg-paper/95 pb-4 backdrop-blur-xl"
+                    : ""
+            }`}>
             <div className="relative flex items-center justify-between">
                 <nav className="hidden gap-1.5 md:flex" aria-label="주요 메뉴">
                     {links.map(([href, label]) => <a key={href} className={box(theme)} href={href}>{label}</a>)}

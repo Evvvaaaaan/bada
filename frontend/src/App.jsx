@@ -1,3 +1,5 @@
+import CommunityPreview from "./components/community/CommunityPreview";
+import Community from "./pages/Community";
 import Favorites from "./pages/Favorites";
 import { useCallback, useEffect, useState } from "react";
 import Header from "./components/Header";
@@ -214,21 +216,49 @@ function App() {
     const isLogin = route.startsWith("login");
     const isAdmin = route.startsWith("admin");
     const isFavorites = route === "favorites";
+    const isCommunity = route === "community";
 
     const beach = beaches.find(
         (b) => String(b.id) === route.slice(6)
     );
 
     useEffect(() => {
-        if (isDetail || isLogin || isAdmin || isFavorites) {
+        if (
+            isDetail ||
+            isLogin ||
+            isAdmin ||
+            isFavorites ||
+            isCommunity
+        ) {
             scrollToTop();
         } else {
             scrollToElement(document.getElementById(route));
         }
-    }, [route, isDetail, isLogin, isAdmin, isFavorites]);
+    }, [route, isDetail, isLogin, isAdmin, isFavorites, isCommunity]);
 
     // 영일대(없으면 관측값이 있는 첫 해변)를 메인 화면의 기준 해변으로 쓴다
     const featured = beaches.find(b => b.latest && b.name.includes("영일대")) || beaches.find(b => b.latest);
+
+    if (isCommunity) {
+        return (
+            <div className="min-h-screen bg-paper">
+                <Cursor />
+
+                <Header
+                    user={user}
+                    onLogout={handleLogout}
+                    favoriteCount={favorites.length}
+                />
+
+                <Community
+                    user={user}
+                    beaches={beaches}
+                />
+
+                <Footer />
+            </div>
+        );
+    }
 
     if (isFavorites) {
         if (checking) {
@@ -347,6 +377,8 @@ function App() {
                     <TideSection featured={featured} />
 
                     <StationsSection beaches={beaches} />
+
+                    {!isDetail && <CommunityPreview />}
                 </main>
 
                 <Footer />

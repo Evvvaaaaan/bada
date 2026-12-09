@@ -1,5 +1,7 @@
 package com.hgu.bada.service;
 
+import com.hgu.bada.repository.PostCommentRepository;
+import com.hgu.bada.repository.PostLikeRepository;
 import com.hgu.bada.common.ApiException;
 import com.hgu.bada.dto.PostRequest;
 import com.hgu.bada.entity.Beach;
@@ -25,6 +27,9 @@ import static org.mockito.Mockito.*;
 class PostServiceTest {
 
     @Mock
+    private PostLikeRepository postLikeRepository;
+
+    @Mock
     private PostRepository postRepository;
 
     @Mock
@@ -35,6 +40,9 @@ class PostServiceTest {
 
     @Mock
     private BeachRepository beachRepository;
+
+    @Mock
+    private PostCommentRepository postCommentRepository;
 
     @InjectMocks
     private PostService postService;
@@ -119,24 +127,54 @@ class PostServiceTest {
 
         verify(postRepository, never()).delete(any(Post.class));
         verifyNoInteractions(postMediaRepository);
+        verifyNoInteractions(postLikeRepository);
+        verifyNoInteractions(postCommentRepository);
+        verify(postRepository, never()).deleteById(anyLong());
     }
 
     @Test
     void deleteByOwner() {
+
         Member member = mock(Member.class);
 
         when(member.getId()).thenReturn(16L);
 
-        Post post = new Post(member, mock(Beach.class), "삭제 테스트");
+        Post post = new Post(
+                member,
+                mock(Beach.class),
+                "삭제 테스트"
+        );
 
         when(postRepository.findById(19L))
                 .thenReturn(Optional.of(post));
 
         postService.delete(16L, 19L);
 
-        var order = inOrder(postMediaRepository, postRepository);
-        order.verify(postMediaRepository).deleteByPostId(19L);
+        var order = inOrder(
+                postCommentRepository,
+                postLikeRepository,
+                postMediaRepository,
+                postRepository
+        );
+
+        order.verify(postCommentRepository)
+                .deleteRepliesByPostId(19L);
+
+        order.verify(postCommentRepository)
+                .deleteRootCommentsByPostId(19L);
+
+        order.verify(postCommentRepository).flush();
+
+        order.verify(postLikeRepository)
+                .deleteByPostId(19L);
+
+        order.verify(postLikeRepository).flush();
+
+        order.verify(postMediaRepository)
+                .deleteByPostId(19L);
+
         order.verify(postMediaRepository).flush();
-        order.verify(postRepository).delete(post);
+
+        order.verify(postRepository).deleteById(19L);
     }
 }
