@@ -1,23 +1,28 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState , useRef } from "react";
 import { X, ImagePlus, Trash2 } from "lucide-react";
 import { api } from "../../api/client";
 
 // 새로 첨부한 사진 미리보기
 function PhotoPreview({ file, onRemove, disabled }) {
-    const [url, setUrl] = useState("");
+    const imageRef = useRef(null);
 
     useEffect(() => {
         const previewUrl = URL.createObjectURL(file);
+        const image = imageRef.current;
 
-        setUrl(previewUrl);
+        if (image) {
+            image.src = previewUrl;
+        }
 
-        return () => URL.revokeObjectURL(previewUrl);
+        return () => {
+            URL.revokeObjectURL(previewUrl);
+        };
     }, [file]);
 
     return (
         <div className="relative">
             <img
-                src={url || undefined}
+                ref={imageRef}
                 alt={file.name}
                 className="aspect-square w-full object-cover"
             />
