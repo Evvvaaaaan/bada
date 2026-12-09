@@ -1,4 +1,4 @@
-import { Heart } from "lucide-react";
+import { Star } from "lucide-react";
 
 export default function FavoriteButton({
                                            active = false,
@@ -24,11 +24,11 @@ export default function FavoriteButton({
                 disabled:cursor-not-allowed disabled:opacity-50
                 ${
                 active
-                    ? "border-buoy bg-buoy text-white"
-                    : "border-hair bg-paper text-ink hover:text-buoy"
+                    ? "border-amber-400 bg-amber-50 text-amber-500"
+                    : "border-hair bg-paper text-ink hover:text-amber-500"
             }`}
         >
-            <Heart
+            <Star
                 size={19}
                 fill={active ? "currentColor" : "none"}
             />

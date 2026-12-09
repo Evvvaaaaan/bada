@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, Heart } from "lucide-react";
+import { ArrowLeft, ArrowRight, Star } from "lucide-react";
 import FavoriteButton from "../components/FavoriteButton";
 import {
     beachImage,
@@ -63,7 +63,7 @@ export default function Favorites({
                 ) : favorites.length === 0 ? (
                     !error && (
                         <div className="flex flex-col items-center border border-hair py-24 text-center">
-                            <Heart
+                            <Star
                                 size={42}
                                 strokeWidth={1}
                                 className="text-buoy"
