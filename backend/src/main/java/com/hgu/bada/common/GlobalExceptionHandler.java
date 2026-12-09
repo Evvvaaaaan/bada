@@ -1,5 +1,7 @@
 package com.hgu.bada.common;
 
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
+import org.springframework.web.multipart.support.MissingServletRequestPartException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
@@ -39,6 +41,26 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(MethodArgumentTypeMismatchException.class)
     public ResponseEntity<ErrorResponse> handleTypeMismatch(MethodArgumentTypeMismatchException e) {
         return badRequest("INVALID_PARAMETER", e.getName() + " 값이 올바르지 않습니다: " + e.getValue());
+    }
+    // 사진 용량 제한
+    @ExceptionHandler(MaxUploadSizeExceededException.class)
+    public ResponseEntity<ErrorResponse> handleFileSize(
+            MaxUploadSizeExceededException e) {
+
+        return badRequest(
+                "FILE_TOO_LARGE",
+                "사진은 5MB 이하여야 합니다."
+        );
+    }
+    // 파일을 올리지 않은 경우
+    @ExceptionHandler(MissingServletRequestPartException.class)
+    public ResponseEntity<ErrorResponse> handleMissingFile(
+            MissingServletRequestPartException e) {
+
+        return badRequest(
+                "EMPTY_FILE",
+                "사진을 선택해주세요."
+        );
     }
 
     private ResponseEntity<ErrorResponse> badRequest(String code, String message) {

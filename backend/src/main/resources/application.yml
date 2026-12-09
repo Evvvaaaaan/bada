@@ -1,15 +1,65 @@
 spring:
   application:
     name: bada
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
   datasource:
     url: ${DB_URL:jdbc:mariadb://localhost:3306/bada}
     username: ${DB_USERNAME:bada}
     password: ${DB_PASSWORD:}
     driver-class-name: org.mariadb.jdbc.Driver
+    hikari:
+      # Oracle 서버 MariaDB는 max_connections=30. 배포 중 새/이전 서버와 개발 서버가 겹쳐도 넘지 않도록 서버당 5개
+      maximum-pool-size: 5
   jpa:
     hibernate:
       ddl-auto: update
     open-in-view: false
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${GOOGLE_CLIENT_ID:unset}
+            client-secret: ${GOOGLE_CLIENT_SECRET:unset}
+            scope: profile, email
+          kakao:
+            client-id: ${KAKAO_CLIENT_ID:unset}
+            client-secret: ${KAKAO_CLIENT_SECRET:}
+            client-authentication-method: client_secret_post
+            authorization-grant-type: authorization_code
+            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+            scope: profile_nickname
+            client-name: Kakao
+        provider:
+          kakao:
+            authorization-uri: https://kauth.kakao.com/oauth/authorize
+            token-uri: https://kauth.kakao.com/oauth/token
+            user-info-uri: https://kapi.kakao.com/v2/user/me
+            user-name-attribute: id
+
+  http:
+    client:
+      connect-timeout: 5s   # 공공데이터 API가 느려도 서버가 오래 묶이지 않도록
+      read-timeout: 15s
 
 server:
   port: ${PORT:8080}
+  # Render는 HTTPS를 받아 HTTP로 넘겨준다. X-Forwarded-* 헤더를 믿어야 OAuth 돌아올 주소가 https://로 만들어진다
+  forward-headers-strategy: framework
+
+app:
+  jwt:
+    secret: ${JWT_SECRET}          # 32바이트 이상. 코드에 기본값을 두지 않는다 (local 프로필만 예외)
+    ttl-minutes: ${JWT_TTL_MINUTES:120}
+  frontend-url: ${FRONTEND_URL:https://bada-phi.vercel.app}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:https://bada-phi.vercel.app,http://localhost:5173}
+  admin:
+    username: ${ADMIN_USERNAME:}
+    password: ${ADMIN_PASSWORD:}
+  public-data:
+    base-url: https://apis.data.go.kr
+    service-key: ${DATA_GO_KR_KEY:}  # data.go.kr 일반 인증키(Decoding). 비어 있으면 수집하지 않는다

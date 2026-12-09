@@ -1,131 +1,51 @@
-import {
-    ArrowUpRight,
-    MapPin,
-    Search,
-    Thermometer,
-    Waves,
-    Wind,
-} from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { STATION, clockText, coordText, dateLabel } from "../data/oceanUi";
 
-function Hero({
-                  searchTerm,
-                  setSearchTerm,
-                  selectedRegion,
-                  setSelectedRegion,
-                  onExplore,
-                  beaches,
-              }) {
-    const summary = [
-        {
-            label: "추천 해변",
-            value: "영일대",
-            sub: "가까운 도심형 해변",
-        },
-        {
-            label: "현재 파고",
-            value: "0.6m",
-            sub: "영일대 기준",
-            icon: <Waves size={18} />,
-        },
-        {
-            label: "현재 수온",
-            value: "14.2°C",
-            sub: "예시 관측 데이터",
-            icon: <Thermometer size={18} />,
-        },
-        {
-            label: "현재 풍속",
-            value: "3.2m/s",
-            sub: "안정적인 수준",
-            icon: <Wind size={18} />,
-        },
-    ];
+// 전면 바다 사진 + 큰 압축체 제목. 맨 아래 줄에 관측소 위치와 마지막 관측 시각
+function Hero({ featured, beachCount }) {
+    const latest = featured?.latest;
 
     return (
-        <section id="home" className="hero hero-upgraded">
-            <div className="hero-overlay" />
+        <section id="home" data-nav-theme="dark" className="relative h-svh min-h-[620px] overflow-hidden bg-abyss text-white">
+            <img src="/images/ocean-hero.jpg" alt="" className="hero-photo absolute inset-0 h-full w-full object-cover" />
+            <div className="absolute inset-0 bg-gradient-to-b from-abyss/50 via-abyss/5 to-abyss/60" />
 
-            <div className="hero-content">
-                <div className="hero-kicker">01 / EXPLORE THE COAST</div>
-
-                <div className="hero-copy">
-                    <p className="hero-location">
-                        <MapPin size={16} />
-                        POHANG / EAST SEA
+            <div className="relative z-10 flex h-full flex-col justify-between px-4 pt-28 pb-5 sm:px-6 md:pt-36">
+                <div className="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
+                    <p className="max-w-xs">
+                        <span className="block font-script text-xl italic text-white/85">The East Sea, Pohang</span>
+                        <span className="mt-2 block font-serif text-[26px] leading-snug font-light sm:text-[30px]">
+                            오늘, 당신이<br />바라던 바다
+                        </span>
                     </p>
 
-                    <h1>
-                        오늘,
-                        <br />
-                        당신이
-                        <br />
-                        바라던 바다
+                    <a href="#now" className="group flex w-fit min-w-56 items-end justify-between gap-8 border-t border-white/50 pt-3 text-sm">
+                        <span>
+                            <span className="block font-display text-[11px] tracking-[0.25em] text-white/70 uppercase">
+                                Live · {clockText(latest?.observedAt)} KST
+                            </span>
+                            지금의 바다 보기
+                        </span>
+                        <ArrowRight size={16} className="mb-0.5 transition group-hover:translate-x-1" />
+                    </a>
+                </div>
+
+                <div>
+                    <h1 className="hero-word font-display text-[30vw] leading-[0.78] font-medium tracking-[-0.015em] uppercase md:text-[25vw]">
+                        <span aria-hidden="true">Pohang</span>
+                        <span className="sr-only">바라던 바다: 포항 바다 관측 정보</span>
                     </h1>
-
-                    <p className="hero-description">
-                        포항의 해변과 최근 관측 정보를 한눈에 확인하세요.
-                        <br />
-                        오늘의 바다를 더 쉽고 감각적으로 탐색해 보세요.
-                    </p>
-                </div>
-
-                <div className="hero-search-panel">
-                    <div className="hero-search-top">
-                        <div className="hero-search-box">
-                            <label>해변 이름</label>
-                            <div className="hero-input-wrap">
-                                <Search size={20} />
-                                <input
-                                    type="text"
-                                    placeholder="어떤 바다를 찾으세요?"
-                                    value={searchTerm}
-                                    onChange={(e) => setSearchTerm(e.target.value)}
-                                />
-                            </div>
-                        </div>
-
-                        <div className="hero-region-box">
-                            <label>지역</label>
-                            <select
-                                value={selectedRegion}
-                                onChange={(e) => setSelectedRegion(e.target.value)}
-                            >
-                                <option value="ALL">포항 전체</option>
-                                <option value="BUK">북구</option>
-                                <option value="NAM">남구</option>
-                            </select>
-                        </div>
-
-                        <button className="hero-explore-button" onClick={onExplore}>
-                            해변 탐색
-                            <ArrowUpRight size={18} />
-                        </button>
+                    <div className="mt-4 flex flex-col gap-1.5 border-t border-white/30 pt-3 font-display text-[11px] tracking-[0.2em] text-white/75 uppercase md:flex-row md:justify-between">
+                        <span>[ {coordText(STATION)} ]</span>
+                        <span>{beachCount} beaches · Tide station {STATION.code}</span>
+                        <span>{latest ? `Updated ${dateLabel(latest.observedAt)}` : "Loading observations"}</span>
                     </div>
-
-                    <div className="hero-search-note">
-                        <Waves size={16} />
-                        현재 화면은 예시 관측 데이터로 제공됩니다.
-                    </div>
-                </div>
-
-                <div className="hero-summary-grid">
-                    {summary.map((item, index) => (
-                        <div key={index} className="hero-summary-card">
-                            <div className="hero-summary-label">
-                                {item.icon}
-                                <span>{item.label}</span>
-                            </div>
-                            <strong>{item.value}</strong>
-                            <p>{item.sub}</p>
-                        </div>
-                    ))}
-                </div>
-
-                <div className="hero-bottom-row">
-                    <span>총 {beaches.length}개의 해변 · 예시 데이터</span>
-                    <span>SCROLL TO EXPLORE ↓</span>
                 </div>
             </div>
+
+            {/* 해무: 스크롤하면 안개 두 겹이 다른 속도로 올라와 다음 흰 섹션으로 이어진다 */}
+            <div aria-hidden="true" className="fog fog-far pointer-events-none absolute inset-x-[-10%] -bottom-[25%] z-20 h-[90%]" />
+            <div aria-hidden="true" className="fog fog-near pointer-events-none absolute inset-x-[-10%] -bottom-[10%] z-20 h-[80%]" />
         </section>
     );
 }
