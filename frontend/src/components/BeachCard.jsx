@@ -81,6 +81,7 @@ function BeachCard({
                     >
                         <FavoriteButton
                             active={isFavorite}
+                            onPhoto
                             disabled={favoriteBusy}
                             onClick={() => onToggleFavorite(beach.id)}
                         />
