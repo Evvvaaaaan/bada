@@ -2,20 +2,50 @@ import { useEffect, useState } from "react";
 import { Download, Images, X } from "lucide-react";
 import { api } from "../api/client";
 
+// 커뮤니티에 이 해변으로 올라온 게시물의 사진 (최근 게시물 20개, 이미지만)
+async function communityPhotos(beachId, beachName) {
+    const page = await api.posts(beachId, 0, 20);
+    const lists = await Promise.all(
+        page.content.map(post => api.postMedia(post.id).catch(() => []))
+    );
+
+    return lists
+        .flat()
+        .filter(media => media.mediaType === "IMAGE")
+        .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+        .map(media => ({
+            key: `post-${media.id}`,
+            src: api.postMediaUrl(media.postId, media.id),
+            downloadUrl: api.postMediaDownloadUrl(media.postId, media.id),
+            alt: `${beachName} 커뮤니티 사진`
+        }));
+}
+
 export default function BeachPhotoGallery({ beachId, beachName }) {
     const [result, setResult] = useState(null);
     const [selected, setSelected] = useState(null);
 
-    // 해변별 사진 목록 조회
+    // 해변 사진 + 커뮤니티 사진 조회 (커뮤니티 조회가 실패해도 해변 사진은 보여준다)
     useEffect(() => {
         let alive = true;
 
-        api.beachPhotos(beachId)
-            .then(data => {
+        Promise.all([
+            api.beachPhotos(beachId),
+            communityPhotos(beachId, beachName).catch(() => [])
+        ])
+            .then(([beachPhotos, community]) => {
                 if (alive) {
                     setResult({
                         beachId,
-                        photos: data,
+                        photos: [
+                            ...beachPhotos.map(photo => ({
+                                key: `beach-${photo.id}`,
+                                src: api.beachPhotoUrl(beachId, photo.id),
+                                downloadUrl: api.beachPhotoDownloadUrl(beachId, photo.id),
+                                alt: photo.fileName
+                            })),
+                            ...community
+                        ],
                         error: ""
                     });
                 }
@@ -33,7 +63,7 @@ export default function BeachPhotoGallery({ beachId, beachName }) {
         return () => {
             alive = false;
         };
-    }, [beachId]);
+    }, [beachId, beachName]);
 
     // ESC 키로 확대 사진 닫기
     useEffect(() => {
@@ -79,7 +109,8 @@ export default function BeachPhotoGallery({ beachId, beachName }) {
 
                         <p className="mt-3 text-sm text-muted">
                             {beachName}의 아름다운 모습을
-                            사진으로 만나보세요.
+                            사진으로 만나보세요. 커뮤니티에 올라온
+                            사진도 함께 모았습니다.
                         </p>
                     </div>
 
@@ -112,58 +143,23 @@ export default function BeachPhotoGallery({ beachId, beachName }) {
                         sm:grid-cols-2 lg:grid-cols-3">
 
                         {photos.map(photo => (
-                            <article key={photo.id}>
-
-                                <button
-                                    type="button"
-                                    onClick={() => setSelected(photo)}
-                                    className="group block w-full
-                                    overflow-hidden bg-abyss"
-                                >
-                                    <img
-                                        src={api.beachPhotoUrl(
-                                            beachId, photo.id
-                                        )}
-                                        alt={photo.fileName}
-                                        loading="lazy"
-                                        className="aspect-[4/3] w-full
-                                        object-cover transition
-                                        duration-700
-                                        group-hover:scale-105"
-                                    />
-                                </button>
-
-                                <div className="flex items-center
-                                    justify-between gap-3
-                                    border-b border-hair py-4">
-
-                                    <div className="min-w-0">
-                                        <p className="truncate text-sm">
-                                            {photo.fileName}
-                                        </p>
-
-                                        <p className="mt-1 text-xs
-                                            text-muted">
-                                            {(photo.fileSize / 1024)
-                                                .toFixed(1)} KB
-                                        </p>
-                                    </div>
-
-                                    <a
-                                        href={api.beachPhotoDownloadUrl(
-                                            beachId, photo.id
-                                        )}
-                                        className="inline-flex shrink-0
-                                        items-center gap-2 border
-                                        border-ink/20 px-3 py-2
-                                        text-xs transition
-                                        hover:bg-ink hover:text-white"
-                                    >
-                                        <Download size={15} />
-                                        다운로드
-                                    </a>
-                                </div>
-                            </article>
+                            <button
+                                key={photo.key}
+                                type="button"
+                                onClick={() => setSelected(photo)}
+                                className="group block w-full
+                                overflow-hidden bg-abyss"
+                            >
+                                <img
+                                    src={photo.src}
+                                    alt={photo.alt}
+                                    loading="lazy"
+                                    className="aspect-[4/3] w-full
+                                    object-cover transition
+                                    duration-700
+                                    group-hover:scale-105"
+                                />
+                            </button>
                         ))}
                     </div>
                 )}
@@ -195,18 +191,14 @@ export default function BeachPhotoGallery({ beachId, beachName }) {
                         flex-col items-center gap-4"
                     >
                         <img
-                            src={api.beachPhotoUrl(
-                                beachId, selected.id
-                            )}
-                            alt={selected.fileName}
+                            src={selected.src}
+                            alt={selected.alt}
                             className="max-h-[75vh] max-w-full
                             object-contain"
                         />
 
                         <a
-                            href={api.beachPhotoDownloadUrl(
-                                beachId, selected.id
-                            )}
+                            href={selected.downloadUrl}
                             className="inline-flex items-center
                             gap-2 border border-white/40 px-5
                             py-3 text-sm text-white
