@@ -123,6 +123,7 @@ export default function Favorites({
                                 <div className="absolute top-4 right-4">
                                     <FavoriteButton
                                         active={true}
+                                        onPhoto
                                         disabled={busy}
                                         onClick={() =>
                                             onToggle(favorite.beachId)
